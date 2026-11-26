@@ -191,6 +191,79 @@
     "trigger": "pr_opened",
     "triggered_at": "2026-11-26T21:29:41+00:00"
   },
+  "coderabbit/snapshot/r1/04": {
+    "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+    "case": "04",
+    "condition": "snapshot",
+    "first_review_at": "2026-11-26T21:46:14+00:00",
+    "head_sha": "420baea889887b127f1c87d99f728e40f7664996",
+    "is_repeat": false,
+    "note": null,
+    "opened_at": "2026-11-26T21:46:02+00:00",
+    "outcome": "REVIEWED",
+    "pr_number": 1,
+    "pr_url": "https://github.com/shivansh-review-bench/reports-coderabbit-snapshot/pull/1",
+    "provider": "coderabbit",
+    "repo": "shivansh-review-bench/reports-coderabbit-snapshot",
+    "run": "r1",
+    "scored_item_ids": [
+      7204042655,
+      4713612580,
+      6080837618,
+      140184431421
+    ],
+    "settings_note": "same as code run",
+    "trigger": "pr_opened",
+    "triggered_at": "2026-11-26T21:46:02+00:00"
+  },
+  "coderabbit/snapshot/r1/05": {
+    "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+    "case": "05",
+    "condition": "snapshot",
+    "first_review_at": "2026-11-26T21:46:19+00:00",
+    "head_sha": "1f6f2a4d891c1481ae09c816fac4edcf361c45f1",
+    "is_repeat": false,
+    "note": null,
+    "opened_at": "2026-11-26T21:46:05+00:00",
+    "outcome": "REVIEWED",
+    "pr_number": 2,
+    "pr_url": "https://github.com/shivansh-review-bench/reports-coderabbit-snapshot/pull/2",
+    "provider": "coderabbit",
+    "repo": "shivansh-review-bench/reports-coderabbit-snapshot",
+    "run": "r1",
+    "scored_item_ids": [
+      7204043850,
+      140184461893
+    ],
+    "settings_note": "same as code run",
+    "trigger": "pr_opened",
+    "triggered_at": "2026-11-26T21:46:05+00:00"
+  },
+  "coderabbit/snapshot/r1/06": {
+    "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+    "case": "06",
+    "condition": "snapshot",
+    "first_review_at": "2026-11-26T21:46:20+00:00",
+    "head_sha": "fcb0c2a94196532d3d49af8d99d731474b00c1c2",
+    "is_repeat": false,
+    "note": null,
+    "opened_at": "2026-11-26T21:46:08+00:00",
+    "outcome": "REVIEWED",
+    "pr_number": 3,
+    "pr_url": "https://github.com/shivansh-review-bench/reports-coderabbit-snapshot/pull/3",
+    "provider": "coderabbit",
+    "repo": "shivansh-review-bench/reports-coderabbit-snapshot",
+    "run": "r1",
+    "scored_item_ids": [
+      7204044010,
+      4713612839,
+      6080837942,
+      140184465831
+    ],
+    "settings_note": "same as code run",
+    "trigger": "pr_opened",
+    "triggered_at": "2026-11-26T21:46:08+00:00"
+  },
   "proofline/code/r1/01": {
     "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
     "case": "01",
@@ -376,5 +449,74 @@
     "settings_note": "ProoflineDev GitHub App, free month, review trigger on PR, environment not linked",
     "trigger": "pr_opened",
     "triggered_at": "2026-11-26T21:14:22+00:00"
+  },
+  "proofline/snapshot/r1/04": {
+    "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+    "case": "04",
+    "condition": "snapshot",
+    "first_review_at": "2026-11-26T21:46:06+00:00",
+    "head_sha": "420baea889887b127f1c87d99f728e40f7664996",
+    "is_repeat": false,
+    "note": null,
+    "opened_at": "2026-11-26T21:45:51+00:00",
+    "outcome": "REVIEWED",
+    "pr_number": 1,
+    "pr_url": "https://github.com/shivansh-review-bench/reports-proofline-snapshot/pull/1",
+    "provider": "proofline",
+    "repo": "shivansh-review-bench/reports-proofline-snapshot",
+    "run": "r1",
+    "scored_item_ids": [
+      7204040464,
+      140184323824
+    ],
+    "settings_note": "same as code run",
+    "trigger": "pr_opened",
+    "triggered_at": "2026-11-26T21:45:51+00:00"
+  },
+  "proofline/snapshot/r1/05": {
+    "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+    "case": "05",
+    "condition": "snapshot",
+    "first_review_at": "2026-11-26T21:46:11+00:00",
+    "head_sha": "1f6f2a4d891c1481ae09c816fac4edcf361c45f1",
+    "is_repeat": false,
+    "note": null,
+    "opened_at": "2026-11-26T21:45:55+00:00",
+    "outcome": "REVIEWED",
+    "pr_number": 2,
+    "pr_url": "https://github.com/shivansh-review-bench/reports-proofline-snapshot/pull/2",
+    "provider": "proofline",
+    "repo": "shivansh-review-bench/reports-proofline-snapshot",
+    "run": "r1",
+    "scored_item_ids": [
+      140184343699
+    ],
+    "settings_note": "same as code run",
+    "trigger": "pr_opened",
+    "triggered_at": "2026-11-26T21:45:55+00:00"
+  },
+  "proofline/snapshot/r1/06": {
+    "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
+    "case": "06",
+    "condition": "snapshot",
+    "first_review_at": "2026-11-26T21:46:42+00:00",
+    "head_sha": "fcb0c2a94196532d3d49af8d99d731474b00c1c2",
+    "is_repeat": false,
+    "note": null,
+    "opened_at": "2026-11-26T21:45:58+00:00",
+    "outcome": "REVIEWED",
+    "pr_number": 3,
+    "pr_url": "https://github.com/shivansh-review-bench/reports-proofline-snapshot/pull/3",
+    "provider": "proofline",
+    "repo": "shivansh-review-bench/reports-proofline-snapshot",
+    "run": "r1",
+    "scored_item_ids": [
+      140184366403,
+      6080825687,
+      4713605118
+    ],
+    "settings_note": "same as code run",
+    "trigger": "pr_opened",
+    "triggered_at": "2026-11-26T21:45:58+00:00"
   }
 }

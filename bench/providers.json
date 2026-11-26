@@ -10,5 +10,17 @@
     "trigger_comment": null,
     "in_progress_markers": ["review-in-progress"],
     "setup": "Install the CodeRabbit GitHub App on the run repositories only. Auto-review on PR open."
+  },
+  "greptile": {
+    "display_name": "Greptile",
+    "trigger_comment": null,
+    "in_progress_markers": [],
+    "setup": "Install the Greptile GitHub App on the run repositories only, then enable review for them in the Greptile dashboard."
+  },
+  "gemini": {
+    "display_name": "Gemini Code Assist",
+    "trigger_comment": null,
+    "in_progress_markers": [],
+    "setup": "Install the Gemini Code Assist GitHub App on the run repositories only. Auto-review on PR open."
   }
 }
