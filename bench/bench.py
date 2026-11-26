@@ -195,6 +195,7 @@ def reviewer_activity(repo, number, human):
                 items.append({
                     "kind": kind, "author": author, "id": entry["id"],
                     "created_at": entry.get("submitted_at") or entry.get("created_at"),
+                    "updated_at": entry.get("updated_at"),
                     "path": entry.get("path"), "line": entry.get("line"),
                     "commit_id": entry.get("commit_id"),
                     "body": entry.get("body") or "", "url": entry.get("html_url"),
@@ -217,7 +218,8 @@ def reviewer_check_runs(repo, number):
             annotations = gh_json("api", f"repos/{repo}/check-runs/{check['id']}/annotations")
         items.append({
             "kind": "check", "author": f"{check['app']['slug']}[app]", "id": check["id"],
-            "created_at": check["completed_at"], "path": None, "line": None,
+            "created_at": check["completed_at"], "updated_at": check["completed_at"],
+            "path": None, "line": None,
             "commit_id": head_sha, "conclusion": check["conclusion"],
             "body": "\n\n".join(filter(None, [output.get("title"), output.get("summary"), output.get("text")])),
             "annotations": annotations, "url": check["html_url"],
@@ -245,8 +247,26 @@ def merge_with_history(raw_file, current):
     return sorted(merged, key=lambda i: i["created_at"] or "")
 
 
+def parse_time(value):
+    return datetime.fromisoformat(value.replace("Z", "+00:00"))
+
+
+def content_time(item, markers):
+    """When real review content appeared, or None while it is only a progress placeholder.
+
+    Reviewers often post "review in progress" and later edit that comment into the
+    review, so an edited comment counts from its last update, not its creation.
+    """
+    if item.get("deleted_before") or any(m in item["body"] for m in markers):
+        return None
+    if item.get("previous_versions"):
+        return parse_time(item.get("updated_at") or item["first_seen_at"])
+    return parse_time(item["created_at"])
+
+
 def cmd_collect(args):
     human = run(["gh", "api", "user", "--jq", ".login"])
+    providers = load_providers()
     attempts = load_attempts()
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     for key, attempt in sorted(attempts.items()):
@@ -255,17 +275,22 @@ def cmd_collect(args):
         raw_file = RAW_DIR / (key.replace("/", "__") + ".json")
         items = merge_with_history(raw_file, reviewer_activity(attempt["repo"], attempt["pr_number"], human))
         raw_file.write_text(json.dumps(items, indent=2) + "\n", encoding="utf-8")
-        triggered = datetime.fromisoformat(attempt["triggered_at"])
-        deadline = triggered + REVIEW_WINDOW
-        in_window = [i for i in items if i["created_at"]
-                     and datetime.fromisoformat(i["created_at"].replace("Z", "+00:00")) <= deadline]
+        markers = providers[attempt["provider"]].get("in_progress_markers", [])
+        deadline = datetime.fromisoformat(attempt["triggered_at"]) + REVIEW_WINDOW
+        timed = [(content_time(i, markers), i) for i in items]
+        in_window = sorted(((t, i) for t, i in timed if t and t <= deadline), key=lambda pair: pair[0])
+        placeholders = sum(1 for t, _ in timed if t is None)
         if in_window:
             attempt["outcome"] = "REVIEWED"
-            attempt["first_review_at"] = in_window[0]["created_at"]
+            attempt["first_review_at"] = in_window[0][0].isoformat()
         elif now_utc() > deadline:
             attempt["outcome"] = "NO_REVIEW"
-        attempt["scored_item_ids"] = [i["id"] for i in in_window]
-        print(f"{key}: {attempt['outcome']} ({len(in_window)} in window, {len(items)} total)")
+        else:
+            attempt["outcome"] = "PENDING"
+            attempt["first_review_at"] = None
+        attempt["scored_item_ids"] = [i["id"] for _, i in in_window]
+        print(f"{key}: {attempt['outcome']} ({len(in_window)} scored, "
+              f"{placeholders} in progress/deleted, {len(items)} total)")
         save_attempts(attempts)
 
 

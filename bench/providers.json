@@ -2,11 +2,13 @@
   "proofline": {
     "display_name": "Proofline",
     "trigger_comment": null,
+    "in_progress_markers": ["Proofline is running a"],
     "setup": "Install the Proofline GitHub App on the run repositories only (Only select repositories)."
   },
   "coderabbit": {
     "display_name": "CodeRabbit",
     "trigger_comment": null,
+    "in_progress_markers": ["review-in-progress"],
     "setup": "Install the CodeRabbit GitHub App on the run repositories only. Auto-review on PR open."
   }
 }
