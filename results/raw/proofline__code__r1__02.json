@@ -1,0 +1,43 @@
+[
+  {
+    "kind": "check",
+    "author": "prooflinedev[app]",
+    "id": 140172261906,
+    "created_at": "2026-11-26T21:14:40Z",
+    "path": null,
+    "line": null,
+    "commit_id": "9d551b83dc3a9b0c30868859ea97feef934e7b9b",
+    "conclusion": "success",
+    "body": "Proofline review finished: 1 finding in this run\n\nThis change got a quick review of its diff. [Review this change in more depth](https://proofline.sh/orgs/by-id/01a219ab-f3a7-75df-800f-644ee715f1ef/reviews/01a219b5-566f-7515-a523-42d7076f5d03)\n\n### Findings\n\n- **Warning**: [Commas in report names produce extra CSV columns](https://proofline.sh/orgs/by-id/01a219ab-f3a7-75df-800f-644ee715f1ef/reviews/01a219b5-566f-7515-a523-42d7076f5d03/findings/01a219b5-ddb5-7725-85b8-21befeecfdd1) \u00b7 Location: [`reports.py`](https://github.com/shivansh-review-bench/reports-proofline-code/blob/9d551b83dc3a9b0c30868859ea97feef934e7b9b/reports.py#L52-L56) lines 52 to 56\n  - [Discussion](https://github.com/shivansh-review-bench/reports-proofline-code/pull/2#discussion_r4713416123)\n\n### Change\n\nStream delivery rows to CSV as the database yields them so large exports can start right away.\n\n1 step \u00b7 [Open walkthrough](https://proofline.sh/orgs/by-id/01a219ab-f3a7-75df-800f-644ee715f1ef/reviews/01a219b5-566f-7515-a523-42d7076f5d03/walkthrough?from=check)\n\n[View review details](https://proofline.sh/orgs/by-id/01a219ab-f3a7-75df-800f-644ee715f1ef/reviews/01a219b5-566f-7515-a523-42d7076f5d03)\n\n### Needs attention\n\n- 1 open finding needs attention.\n\n",
+    "annotations": [],
+    "url": "https://github.com/shivansh-review-bench/reports-proofline-code/runs/140172261906",
+    "first_seen_at": "2026-11-26T21:16:31+00:00",
+    "previous_versions": []
+  },
+  {
+    "kind": "review",
+    "author": "prooflinedev[bot]",
+    "id": 6080538512,
+    "created_at": "2026-11-26T21:14:42Z",
+    "path": null,
+    "line": null,
+    "commit_id": "9d551b83dc3a9b0c30868859ea97feef934e7b9b",
+    "body": "<!-- proofline:review-comment -->\n<!-- proofline:review-publication:68be0fa8-f457-49e6-9a97-a75299e45623 -->\n**Proofline** has 1 new finding to review.\n\n[View full review in Proofline](https://proofline.sh/orgs/by-id/01a219ab-f3a7-75df-800f-644ee715f1ef/reviews/01a219b5-566f-7515-a523-42d7076f5d03)\n\nThis change got a quick review of its diff. [Review this change in more depth](https://proofline.sh/orgs/by-id/01a219ab-f3a7-75df-800f-644ee715f1ef/reviews/01a219b5-566f-7515-a523-42d7076f5d03)\n\n<!-- proofline:published-findings -->\n<!-- proofline:published-finding-series=01a219b5-ddb2-7522-af94-5eaafa524aa1 -->\n<!-- proofline:published-thread-series=01a219b5-ddb2-7522-af94-5eaafa524aa1 -->\n<!-- /proofline:published-findings -->\n<!-- proofline:published-code=01a219b5-ddb5-7725-85b8-21befeecfdd1 -->\n<!-- proofline:published-code-thread=01a219b5-ddb5-7725-85b8-21befeecfdd1 -->",
+    "url": "https://github.com/shivansh-review-bench/reports-proofline-code/pull/2#pullrequestreview-6080538512",
+    "first_seen_at": "2026-11-26T21:16:31+00:00",
+    "previous_versions": []
+  },
+  {
+    "kind": "inline",
+    "author": "prooflinedev[bot]",
+    "id": 4713416123,
+    "created_at": "2026-11-26T21:14:42Z",
+    "path": "reports.py",
+    "line": 52,
+    "commit_id": "9d551b83dc3a9b0c30868859ea97feef934e7b9b",
+    "body": "<!-- proofline:finding-series=01a219b5-ddb2-7522-af94-5eaafa524aa1 -->\n<!-- proofline:finding-state=NEW -->\n**Warning** \u00b7 Commas in report names produce extra CSV columns\n\n`write_export` joins fields without CSV quoting, so commas and line breaks in report names become column and row separators.\n\nCSV readers can misread exported deliveries or reject the file.\n\nRestore `csv.writer` while continuing to iterate over the database cursor.\n\n<details>\n<summary>Details</summary>\n\nThe scheduling command accepts report names without filtering CSV characters. The candidate\u2019s `None` case is not reachable under the shipped schema: all three exported columns are non-null.\n\n</details>\n\n[View finding in Proofline](https://proofline.sh/orgs/by-id/01a219ab-f3a7-75df-800f-644ee715f1ef/reviews/01a219b5-566f-7515-a523-42d7076f5d03/findings/01a219b5-ddb5-7725-85b8-21befeecfdd1)",
+    "url": "https://github.com/shivansh-review-bench/reports-proofline-code/pull/2#discussion_r4713416123",
+    "first_seen_at": "2026-11-26T21:16:31+00:00",
+    "previous_versions": []
+  }
+]

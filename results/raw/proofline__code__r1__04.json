@@ -1,0 +1,35 @@
+[
+  {
+    "kind": "conversation",
+    "author": "prooflinedev[bot]",
+    "id": 7203527765,
+    "created_at": "2026-11-26T21:14:21Z",
+    "path": null,
+    "line": null,
+    "commit_id": null,
+    "body": "<!-- proofline:deep-review-announcement -->\nProofline ran a Deep Review of [`420baea`](https://github.com/shivansh-review-bench/reports-proofline-code/commit/420baea889887b127f1c87d99f728e40f7664996) because it changes a database migration. [View the review in Proofline](https://proofline.sh/orgs/by-id/01a219ab-f3a7-75df-800f-644ee715f1ef/reviews/01a219b5-73d3-7123-ac11-b204e40a2a8d)",
+    "url": "https://github.com/shivansh-review-bench/reports-proofline-code/pull/4#issuecomment-7203527765",
+    "first_seen_at": "2026-11-26T21:16:39+00:00",
+    "previous_versions": [
+      {
+        "body": "<!-- proofline:deep-review-announcement -->\nProofline is running a Deep Review of [`420baea`](https://github.com/shivansh-review-bench/reports-proofline-code/commit/420baea889887b127f1c87d99f728e40f7664996) because it changes a database migration. It takes longer than a usual review, and Proofline posts its findings once, when it ends.",
+        "seen_until": "2026-11-26T21:16:39+00:00"
+      }
+    ]
+  },
+  {
+    "kind": "check",
+    "author": "prooflinedev[app]",
+    "id": 140172312390,
+    "created_at": "2026-11-26T21:15:45Z",
+    "path": null,
+    "line": null,
+    "commit_id": "420baea889887b127f1c87d99f728e40f7664996",
+    "conclusion": "success",
+    "body": "Proofline review finished: no new findings\n\nNo new findings in this review.\n\n### Change\n\nRemove the legacy report format column from the deliveries table.\n\n1 step \u00b7 [Open walkthrough](https://proofline.sh/orgs/by-id/01a219ab-f3a7-75df-800f-644ee715f1ef/reviews/01a219b5-73d3-7123-ac11-b204e40a2a8d/walkthrough?from=check)\n\n[View review details](https://proofline.sh/orgs/by-id/01a219ab-f3a7-75df-800f-644ee715f1ef/reviews/01a219b5-73d3-7123-ac11-b204e40a2a8d)\n\n",
+    "annotations": [],
+    "url": "https://github.com/shivansh-review-bench/reports-proofline-code/runs/140172312390",
+    "first_seen_at": "2026-11-26T21:16:39+00:00",
+    "previous_versions": []
+  }
+]

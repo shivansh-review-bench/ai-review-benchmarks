@@ -199,7 +199,50 @@ def reviewer_activity(repo, number, human):
                     "commit_id": entry.get("commit_id"),
                     "body": entry.get("body") or "", "url": entry.get("html_url"),
                 })
+    items += reviewer_check_runs(repo, number)
     return sorted(items, key=lambda i: i["created_at"] or "")
+
+
+def reviewer_check_runs(repo, number):
+    """Some reviewers publish findings only in a check run's summary and annotations."""
+    head_sha = gh_json("api", f"repos/{repo}/pulls/{number}")["head"]["sha"]
+    runs = gh_json("api", f"repos/{repo}/commits/{head_sha}/check-runs")["check_runs"]
+    items = []
+    for check in runs:
+        if check["app"]["slug"] == "github-actions" or check["status"] != "completed":
+            continue
+        output = check["output"]
+        annotations = []
+        if output.get("annotations_count"):
+            annotations = gh_json("api", f"repos/{repo}/check-runs/{check['id']}/annotations")
+        items.append({
+            "kind": "check", "author": f"{check['app']['slug']}[app]", "id": check["id"],
+            "created_at": check["completed_at"], "path": None, "line": None,
+            "commit_id": head_sha, "conclusion": check["conclusion"],
+            "body": "\n\n".join(filter(None, [output.get("title"), output.get("summary"), output.get("text")])),
+            "annotations": annotations, "url": check["html_url"],
+        })
+    return items
+
+
+def merge_with_history(raw_file, current):
+    """Keep every body a reviewer ever showed us; some edit or delete their first comment."""
+    previous = {}
+    if raw_file.exists():
+        previous = {(i["kind"], i["id"]): i for i in json.loads(raw_file.read_text(encoding="utf-8"))}
+    seen_at = now_utc().isoformat()
+    merged = []
+    for item in current:
+        old = previous.pop((item["kind"], item["id"]), None)
+        item["first_seen_at"] = old.get("first_seen_at", seen_at) if old else seen_at
+        item["previous_versions"] = old.get("previous_versions", []) if old else []
+        if old and old["body"] != item["body"]:
+            item["previous_versions"].append({"body": old["body"], "seen_until": seen_at})
+        merged.append(item)
+    for old in previous.values():
+        old["deleted_before"] = old.get("deleted_before") or seen_at
+        merged.append(old)
+    return sorted(merged, key=lambda i: i["created_at"] or "")
 
 
 def cmd_collect(args):
@@ -209,8 +252,8 @@ def cmd_collect(args):
     for key, attempt in sorted(attempts.items()):
         if attempt["outcome"] in TERMINAL_OUTCOMES - DELIVERED_OUTCOMES:
             continue
-        items = reviewer_activity(attempt["repo"], attempt["pr_number"], human)
         raw_file = RAW_DIR / (key.replace("/", "__") + ".json")
+        items = merge_with_history(raw_file, reviewer_activity(attempt["repo"], attempt["pr_number"], human))
         raw_file.write_text(json.dumps(items, indent=2) + "\n", encoding="utf-8")
         triggered = datetime.fromisoformat(attempt["triggered_at"])
         deadline = triggered + REVIEW_WINDOW
