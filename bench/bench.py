@@ -45,7 +45,7 @@ CONDITION_CASES = {
     "snapshot": ["04", "05", "06"],
 }
 DELIVERED_OUTCOMES = {"REVIEWED"}
-TERMINAL_OUTCOMES = {"REVIEWED", "NO_REVIEW", "QUOTA", "ERROR"}
+TERMINAL_OUTCOMES = {"REVIEWED", "NO_REVIEW", "QUOTA", "ERROR", "NOT_ATTEMPTED"}
 
 
 def now_utc():
@@ -264,19 +264,57 @@ def content_time(item, markers):
     return parse_time(item["created_at"])
 
 
+def record_trigger_event(attempt, event_name):
+    """For manually triggered reviewers, start the window at the PR timeline event."""
+    timeline = gh_json("api", "--paginate", "--slurp",
+                       f"repos/{attempt['repo']}/issues/{attempt['pr_number']}/timeline")
+    events = [e for page in timeline for e in page if e.get("event") == event_name]
+    if not events:
+        attempt["outcome"] = "PENDING"
+        return False
+    first = events[0]
+    reviewer = (first.get("requested_reviewer") or {}).get("login")
+    attempt["trigger"] = f"{event_name} by {first['actor']['login']} for {reviewer}"
+    attempt["triggered_at"] = parse_time(first["created_at"]).isoformat()
+    attempt["trigger_confirmed"] = True
+    return True
+
+
 def cmd_collect(args):
     human = run(["gh", "api", "user", "--jq", ".login"])
     providers = load_providers()
     attempts = load_attempts()
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     for key, attempt in sorted(attempts.items()):
+        if args.provider and attempt["provider"] != args.provider:
+            continue
         if attempt["outcome"] in TERMINAL_OUTCOMES - DELIVERED_OUTCOMES:
+            continue
+        # A window that closed after our last collection can no longer change the score.
+        window_closed = datetime.fromisoformat(attempt["triggered_at"]) + REVIEW_WINDOW
+        last = attempt.get("last_collected_at")
+        if not args.refresh and last and datetime.fromisoformat(last) > window_closed:
             continue
         raw_file = RAW_DIR / (key.replace("/", "__") + ".json")
         items = merge_with_history(raw_file, reviewer_activity(attempt["repo"], attempt["pr_number"], human))
         raw_file.write_text(json.dumps(items, indent=2) + "\n", encoding="utf-8")
-        markers = providers[attempt["provider"]].get("in_progress_markers", [])
+        provider = providers[attempt["provider"]]
+        if provider.get("trigger_event") and not attempt.get("trigger_confirmed"):
+            if not record_trigger_event(attempt, provider["trigger_event"]):
+                print(f"{key}: AWAITING_TRIGGER (no {provider['trigger_event']} event yet)")
+                save_attempts(attempts)
+                continue
+        markers = provider.get("in_progress_markers", [])
         deadline = datetime.fromisoformat(attempt["triggered_at"]) + REVIEW_WINDOW
+        failure = next((outcome for outcome, texts in provider.get("failure_markers", {}).items()
+                        for i in items for text in texts if text in i["body"]), None)
+        if failure:
+            attempt["outcome"] = failure
+            attempt["note"] = attempt.get("note") or "provider posted a failure message; see raw file"
+            attempt["last_collected_at"] = now_utc().isoformat()
+            print(f"{key}: {failure} (provider failure message)")
+            save_attempts(attempts)
+            continue
         timed = [(content_time(i, markers), i) for i in items]
         in_window = sorted(((t, i) for t, i in timed if t and t <= deadline), key=lambda pair: pair[0])
         placeholders = sum(1 for t, _ in timed if t is None)
@@ -289,6 +327,7 @@ def cmd_collect(args):
             attempt["outcome"] = "PENDING"
             attempt["first_review_at"] = None
         attempt["scored_item_ids"] = [i["id"] for _, i in in_window]
+        attempt["last_collected_at"] = now_utc().isoformat()
         print(f"{key}: {attempt['outcome']} ({len(in_window)} scored, "
               f"{placeholders} in progress/deleted, {len(items)} total)")
         save_attempts(attempts)
@@ -333,11 +372,14 @@ def main():
             sub.add_argument("--cases", nargs="*", choices=list(CASE_HEADS))
             sub.add_argument("--settings-note", default=None,
                              help="plan, model and settings visible for this provider")
-    commands.add_parser("collect")
+    collect = commands.add_parser("collect")
+    collect.add_argument("--provider", help="only collect this provider's attempts")
+    collect.add_argument("--refresh", action="store_true",
+                         help="re-download attempts whose review window already closed")
     commands.add_parser("status")
     mark = commands.add_parser("mark")
     mark.add_argument("--attempt", required=True)
-    mark.add_argument("--outcome", choices=["QUOTA", "ERROR", "NO_REVIEW"], required=True)
+    mark.add_argument("--outcome", choices=["QUOTA", "ERROR", "NO_REVIEW", "NOT_ATTEMPTED"], required=True)
     mark.add_argument("--note", required=True)
     args = parser.parse_args()
     {"setup": cmd_setup, "open": cmd_open, "collect": cmd_collect,

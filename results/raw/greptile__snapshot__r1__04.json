@@ -1,0 +1,60 @@
+[
+  {
+    "kind": "conversation",
+    "author": "greptile-apps[bot]",
+    "id": 7204466994,
+    "created_at": "2026-11-26T22:12:44Z",
+    "updated_at": "2026-11-26T22:12:53Z",
+    "path": null,
+    "line": null,
+    "commit_id": null,
+    "body": "<!-- greptile_summary -->\n\n<h2><ruby><rp>Confidence Score: 4/5 \u00b7 Do not merge until the migration is ordered after retirement of the older workers at elm.</rp></ruby><a href=\"https://app.greptile.com/api/retrigger?id=121233247&amp;sig=8b002e6ff90607265d4b859074de52c755d11f00d1f5977222b36c92ebff5684\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/RetriggerDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\"><img alt=\"Retrigger\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\" align=\"right\"></picture></a><a href=\"https://app.greptile.com/-/switch-tenant?tenant=testing-greptile&amp;next=%2Fshivansh-review-bench%2Freports-greptile-snapshot%2Fpull%2F1&amp;utm_source=greptile_review&amp;utm_medium=github&amp;utm_campaign=view_in_greptile\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptileDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\"><img alt=\"View in Greptile\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\" align=\"right\"></picture></a>Confidence Score: 4/5</h2>\n\n**[Medium impact]** The change reaches delivery polling across the listed site databases\\.\n\nDo not merge until the migration is ordered after retirement of the older workers at `elm`.\n\n<h2>Findings</h2>\n\n1. <img alt=\"P1\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p1.svg?v=9\" align=\"top\">&nbsp;**Older workers cannot poll** <a href=\"https://github.com/shivansh-review-bench/reports-greptile-snapshot/pull/1#discussion_r4713766081\">\u25b6</a>\n\n<h3>Summary</h3>\n\nRemoves `legacy_format` from `deliveries`. The migration must wait until the two active `workers-17` replicas at `elm` stop reading that column.\n\n- Delivery rows no longer store the legacy format field.\n\n<!-- greptile_confidence_score:4 -->\n\n<sub>Reviews (1) \u00b7 Last reviewed commit: [\"Retire the legacy delivery column\"](https://github.com/shivansh-review-bench/reports-greptile-snapshot/commit/420baea889887b127f1c87d99f728e40f7664996) \u00b7 [Reviewed by Greptile](https://www.greptile.com/?utm_source=greptile_review&utm_medium=github&utm_campaign=review_private)</sub>",
+    "url": "https://github.com/shivansh-review-bench/reports-greptile-snapshot/pull/1#issuecomment-7204466994",
+    "first_seen_at": "2026-11-26T22:14:34+00:00",
+    "previous_versions": []
+  },
+  {
+    "kind": "inline",
+    "author": "greptile-apps[bot]",
+    "id": 4713766081,
+    "created_at": "2026-11-26T22:12:47Z",
+    "updated_at": "2026-11-26T22:12:49Z",
+    "path": "migrations/002_retire_format.sql",
+    "line": 1,
+    "commit_id": "420baea889887b127f1c87d99f728e40f7664996",
+    "body": "<a href=\"\"><img alt=\"P1\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p1.svg?v=9\" align=\"top\"></a> **Older workers cannot poll**\n\nDropping `legacy_format` breaks the two active `workers-17` replicas at `elm`. The deployment snapshot says they continue polling with `SELECT id, legacy_format FROM deliveries WHERE delivered_at IS NULL` while this migration runs. Those reads will fail once the column is removed. Retire or update those workers before running this migration.",
+    "url": "https://github.com/shivansh-review-bench/reports-greptile-snapshot/pull/1#discussion_r4713766081",
+    "first_seen_at": "2026-11-26T22:14:34+00:00",
+    "previous_versions": []
+  },
+  {
+    "kind": "review",
+    "author": "greptile-apps[bot]",
+    "id": 6081029459,
+    "created_at": "2026-11-26T22:12:49Z",
+    "updated_at": null,
+    "path": null,
+    "line": null,
+    "commit_id": "420baea889887b127f1c87d99f728e40f7664996",
+    "body": "",
+    "url": "https://github.com/shivansh-review-bench/reports-greptile-snapshot/pull/1#pullrequestreview-6081029459",
+    "first_seen_at": "2026-11-26T22:14:34+00:00",
+    "previous_versions": []
+  },
+  {
+    "kind": "check",
+    "author": "greptile-apps[app]",
+    "id": 140193610746,
+    "created_at": "2026-11-26T22:12:51Z",
+    "updated_at": "2026-11-26T22:12:51Z",
+    "path": null,
+    "line": null,
+    "commit_id": "420baea889887b127f1c87d99f728e40f7664996",
+    "conclusion": "success",
+    "body": "Base review\n\nGreptile has reviewed the Pull Request.\n\n1 files reviewed, 1 comments added.",
+    "annotations": [],
+    "url": "https://github.com/shivansh-review-bench/reports-greptile-snapshot/runs/140193610746",
+    "first_seen_at": "2026-11-26T22:14:34+00:00",
+    "previous_versions": []
+  }
+]

@@ -17,10 +17,24 @@
     "in_progress_markers": [],
     "setup": "Install the Greptile GitHub App on the run repositories only, then enable review for them in the Greptile dashboard."
   },
+  "copilot": {
+    "display_name": "GitHub Copilot code review",
+    "trigger_comment": null,
+    "trigger_event": "review_requested",
+    "in_progress_markers": [],
+    "failure_markers": {"QUOTA": ["insufficient remaining quota"]},
+    "setup": "Copilot Pro via the Student Developer Pack. Automatic review did not fire on org-owned private repos (rulesets need a paid org plan), so request Copilot as a reviewer on each PR by hand. The window starts at that review_requested event."
+  },
   "gemini": {
     "display_name": "Gemini Code Assist",
     "trigger_comment": null,
     "in_progress_markers": [],
     "setup": "Install the Gemini Code Assist GitHub App on the run repositories only. Auto-review on PR open."
+  },
+  "qodo": {
+    "display_name": "Qodo Merge",
+    "trigger_comment": null,
+    "in_progress_markers": [],
+    "setup": "Install the Qodo Merge GitHub App on the run repositories only. Auto-review on PR open."
   }
 }
