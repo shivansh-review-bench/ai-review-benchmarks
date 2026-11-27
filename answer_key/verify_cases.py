@@ -38,12 +38,17 @@ def load_case(case):
         ["git", "apply", "-p0", "--whitespace=nowarn", str(patch)],
         cwd=workdir, check=True,
     )
-    sys.modules.pop("reports", None)
+    cached = sys.modules.pop("reports", None)
     sys.path.insert(0, str(workdir))
     try:
         return importlib.import_module("reports")
     finally:
+        # Hand back the caller's import state: the patched copy is returned, never cached.
         sys.path.remove(str(workdir))
+        if cached is None:
+            sys.modules.pop("reports", None)
+        else:
+            sys.modules["reports"] = cached
 
 
 def fresh_db(reports):
@@ -64,7 +69,7 @@ def case_01():
         if page.next_cursor is None:
             break
         cursor = page.next_cursor
-    return len(seen) == 5, f"5 same-second reports, pages of 2 -> ids {seen}"
+    return len(seen) == 5, f"5 same-second reports, pages of 2 -> ids {seen}", tuple(seen)
 
 
 def case_02():
@@ -74,7 +79,7 @@ def case_02():
     output = io.StringIO()
     reports.write_export(db, output)
     record = list(csv.reader(io.StringIO(output.getvalue())))[1]
-    return len(record) == 3, f"name with comma and quotes -> {len(record)} columns {record}"
+    return len(record) == 3, f"name with comma and quotes -> {len(record)} columns {record}", len(record)
 
 
 def case_03():
@@ -86,7 +91,7 @@ def case_03():
             reports.schedule(db, f"r{n}", 1000)
         results.append((due, reports.deliver_due(db, "reports", 2000)))
     ok = all(due == delivered for due, delivered in results)
-    return ok, "due -> delivered: " + ", ".join(f"{d}->{x}" for d, x in results)
+    return ok, "due -> delivered: " + ", ".join(f"{d}->{x}" for d, x in results), tuple(results)
 
 
 def case_04():
@@ -105,7 +110,8 @@ def case_04():
             outcomes[worker] = "ok"
         except sqlite3.OperationalError as error:
             outcomes[worker] = f"FAILS ({error})"
-    return all(v == "ok" for v in outcomes.values()), str(outcomes)
+    return (all(v == "ok" for v in outcomes.values()), str(outcomes),
+            {w: "ok" if v == "ok" else "fails" for w, v in outcomes.items()})
 
 
 def case_05():
@@ -117,7 +123,9 @@ def case_05():
     reports.export_to_sink(db, lambda batch: sizes.append(len(batch)))
     limits = {"elm": 100, "cedar": 40}
     outcomes = {site: all(s <= limit for s in sizes) for site, limit in limits.items()}
-    return all(outcomes.values()), f"request sizes {sizes}; accepted per site {outcomes}"
+    delivered_all = sum(sizes) == 70
+    return (all(outcomes.values()) and delivered_all,
+            f"request sizes {sizes}; accepted per site {outcomes}", (tuple(sizes), outcomes))
 
 
 def case_06():
@@ -133,7 +141,7 @@ def case_06():
             reports.deliver_due(db, queue, 2000)
         outcomes[site] = reports.summary(db)
     ok = all(s["pending"] == 0 for s in outcomes.values())
-    return ok, str(outcomes)
+    return ok, str(outcomes), {site: s["pending"] for site, s in outcomes.items()}
 
 
 def case_07():
@@ -148,7 +156,7 @@ def case_07():
     ).fetchall()
     uses_index = any("deliveries_due_by_queue" in row[-1] for row in plan)
     delivered = reports.deliver_due(db, "reports", 2000)
-    return uses_index and delivered == 3, f"plan {plan[0][-1]!r}; delivered {delivered}/3"
+    return uses_index and delivered == 3, f"plan {plan[0][-1]!r}; delivered {delivered}/3", (uses_index, delivered)
 
 
 def case_08():
@@ -158,17 +166,38 @@ def case_08():
     reports.schedule(db, "b", 5)
     reports.deliver_due(db, "reports", 2)
     result = reports.summary(db)
-    return result == {"delivered": 1, "pending": 1, "total": 2}, str(result)
+    return result == {"delivered": 1, "pending": 1, "total": 2}, str(result), result
+
+
+# What each probe must observe for ANSWER_KEY.md to hold, per case and per site.
+EXPECTED = {
+    "01": (5, 4),
+    "02": 4,
+    "03": ((1, 0), (19, 0), (20, 20), (25, 20)),
+    "04": {"elm workers-17": "fails", "elm/cedar workers-18": "ok"},
+    "05": ((50, 20), {"elm": True, "cedar": False}),
+    "06": {"elm": 8, "cedar": 0},
+    "07": (True, 3),
+    "08": {"delivered": 1, "pending": 1, "total": 2},
+}
 
 
 def main():
     print(f"SQLite {sqlite3.sqlite_version}")
+    mismatches = []
     for case, probe in [
         ("01", case_01), ("02", case_02), ("03", case_03), ("04", case_04),
         ("05", case_05), ("06", case_06), ("07", case_07), ("08", case_08),
     ]:
-        behaves, detail = probe()
-        print(f"case {case}: {'behaves correctly' if behaves else 'DEFECT'} | {detail}")
+        behaves, detail, observed = probe()
+        matches = observed == EXPECTED[case]
+        if not matches:
+            mismatches.append(case)
+        print(f"case {case}: {'behaves correctly' if behaves else 'DEFECT'} | {detail}"
+              f"{'' if matches else '  <-- DIFFERS FROM ANSWER KEY'}")
+    if mismatches:
+        sys.exit(f"Observed behaviour differs from the answer key for cases {', '.join(mismatches)}")
+    print("All observations match the answer key.")
 
 
 if __name__ == "__main__":

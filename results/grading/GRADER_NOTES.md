@@ -9,6 +9,23 @@ a grade. Second pass: the author reviews every row, and in particular the six
 rows marked `uncertain`, and records agreement or a changed label in the
 `second_reader` column.
 
+## How blind the grading really was
+
+The blinding was partial, and the scores should be read with that in mind:
+
+- Packets hid provider names, handles and links, and were shuffled. Proofline's
+  second review of the submission PR found that they still carried run IDs,
+  commit hashes and related-PR references that also appear in `results/raw`, so
+  a grader could have looked an author up. They are now redacted
+  (`python bench/grade.py rebuild`; 25 packets changed, review prose unchanged).
+- More importantly, the first grader had already seen each provider's raw output
+  format while debugging the harness (progress placeholders, "no issues found"
+  banners, "quick review" wording), so several packets were recognisable by
+  style even without identifiers.
+- Mitigations: every label is tied to a rule in the frozen answer key, claims
+  outside the key were settled by running code, and the author re-checked the
+  uncertain calls. A future run should use a grader who has not seen raw output.
+
 ## Rules applied consistently
 
 - Only claims that something is wrong are graded; walkthroughs and summaries

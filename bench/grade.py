@@ -48,6 +48,10 @@ def anonymise(text):
     text = re.sub(r"</?[A-Za-z][A-Za-z0-9-]*(?:\s[^<>]*)?/?>", "", text)
     text = html.unescape(text)
     text = re.sub(r"https?://\S+", "[link]", text)
+    # Identifiers that also appear in results/raw would let a grader look the author up.
+    text = re.sub(r"\b[\w.-]+/[\w.\[\]-]+#\d+", "[pr-ref]", text)
+    text = re.sub(r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b", "[id]", text, flags=re.I)
+    text = re.sub(r"\b[0-9a-f]{7,40}\b", "[sha]", text)
     for name in sorted(IDENTIFYING, key=len, reverse=True):
         text = re.sub(re.escape(name), "[reviewer]", text, flags=re.I)
     text = re.sub(r"[ \t]+\n", "\n", text)
@@ -85,11 +89,12 @@ def cmd_rebuild(args):
     """Re-render packets under the existing blind key, leaving grades.csv untouched."""
     blind_key = json.loads(BLIND_KEY.read_text(encoding="utf-8"))
     attempts = bench.load_attempts()
+    PACKETS_DIR.mkdir(parents=True, exist_ok=True)
     changed = []
     for packet, key in sorted(blind_key.items()):
         path = PACKETS_DIR / f"{packet}.md"
         text = render_packet(packet, attempts[key])
-        if path.read_text(encoding="utf-8") != text:
+        if not path.exists() or path.read_text(encoding="utf-8") != text:
             changed.append(packet)
             path.write_text(text, encoding="utf-8")
     print(f"Re-rendered {len(blind_key)} packets; changed: {', '.join(changed) or 'none'}")
@@ -175,18 +180,29 @@ def cmd_score(args):
             lines.append(f"| {name} | " + " | ".join(cells) + " |")
         lines.append("")
 
-    lines += ["## Totals per provider (graded attempts only)", "",
+    def pair(attempt):
+        return f"{attempt['condition']}/{attempt['case']}"
+
+    graded = {name: [k for k, a in attempts.items() if a["provider"] == name and k in labels_by_attempt]
+              for name in providers}
+    graded = {name: keys for name, keys in graded.items() if keys}
+    # Totals only compare providers on the case/condition pairs every one of them was graded on.
+    shared = set.intersection(*({pair(attempts[k]) for k in keys} for keys in graded.values()))
+    lines += ["## Totals per provider on shared pairs", "",
+              f"Shared case/condition pairs ({len(shared)}): {', '.join(sorted(shared))}.", "",
               "| provider | graded | CAUGHT | PARTIAL | MISSED | CLEAN | FALSE_ALARM | UNSUPPORTED claims |",
               "| --- | --- | --- | --- | --- | --- | --- | --- |"]
-    for name in providers:
-        keys = [k for k, a in attempts.items() if a["provider"] == name and k in labels_by_attempt]
-        if not keys:
-            continue
+    excluded = []
+    for name, all_keys in graded.items():
+        keys = [k for k in all_keys if pair(attempts[k]) in shared]
+        excluded += [f"{name} {pair(attempts[k])}" for k in all_keys if k not in keys]
         counts = Counter(outcome[k] for k in keys)
         unsupported = sum(labels_by_attempt[k].count("UNSUPPORTED") for k in keys)
         lines.append(f"| {name} | {len(keys)} | " + " | ".join(
             str(counts[o]) for o in ["CAUGHT", "PARTIAL", "MISSED", "CLEAN", "FALSE_ALARM"]
         ) + f" | {unsupported} |")
+    if excluded:
+        lines += ["", f"Graded but outside the shared set, so not in totals: {', '.join(sorted(excluded))}."]
     uncertain = sum(1 for r in rows if r["uncertain"].strip().lower() in {"y", "yes"})
     checked = sum(1 for r in rows if r["second_reader"].strip())
     lines += ["", f"Claims marked uncertain: {uncertain}; claims with a second-reader note: {checked}.", ""]

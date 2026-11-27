@@ -113,3 +113,17 @@ outcome changed and no scored item left its window.
 **2026-11-27 — trigger time for recovered PRs.** For `pr_opened`, the window now
 starts at the PR's creation time even when `open` adopts a PR it did not record.
 No attempt in this batch was recovered; no outcome changed.
+
+**2026-11-27 — what "the first complete review" covers.** The harness scores
+every reviewer item (review, inline comments, PR comments, check output) that
+became final within the 30-minute window after the single trigger. That is the
+first review as long as nothing triggers a second one inside the window. In this
+batch no run repository received a new commit, comment trigger or re-request
+during any window, so each window holds exactly one review. A run that
+re-triggers inside the window would need items grouped by review. Raised by
+Proofline's second review; no outcome changed.
+
+**2026-11-27 — correct-case outcomes.** `CLEAN` / `FALSE_ALARM` apply to every
+case the answer key marks correct, not only 07 and 08; the held-out case's
+verdict is fixed in the answer key before any reviewer sees it. Raised by
+Proofline's second review.
