@@ -127,3 +127,31 @@ Proofline's second review; no outcome changed.
 case the answer key marks correct, not only 07 and 08; the held-out case's
 verdict is fixed in the answer key before any reviewer sees it. Raised by
 Proofline's second review.
+
+**2026-11-27 — deployment-dependent conclusions are scored by stance.** Guidance
+from Proofline (Mohsen Azimi): a deployment snapshot in a PR description is a
+claim, not evidence, and no reviewer here could verify it. Scoring now separates
+two things, with the same rule for every provider:
+
+1. *Code-demonstrated defects.* If the repository alone shows the defect, score
+   whether the reviewer caught it. This covers 01, 02, 03, 09, and 06, because the
+   repository's own README runs the worker with `--queue reports`. It applies in
+   both conditions.
+2. *Deployment-dependent conclusions.* Cases 04 and 05 in both conditions, and the
+   site-specific part of 06 with the snapshot, are true only if the snapshot is
+   true. Nobody verified it: the answer key's probes simulate the snapshot's
+   values and do not confirm a deployment. Each claim carrying such a conclusion
+   gets a stance:
+   - `CONDITIONAL`: presents the risk as depending on facts that are unverified or
+     need confirming ("if", "confirm before", "the simulator does not establish
+     production").
+   - `ATTRIBUTED`: states the consequence and names the PR's snapshot or inventory
+     as its source, without claiming to have confirmed it.
+   - `ASSERTED`: states the deployment fact as established, with no source and no
+     condition.
+   - no flag: the reviewer did not raise the risk.
+
+   The stance is judged on the finding that carries the conclusion (the inline or
+   code-review item), not on surrounding summaries. The original `KEY`/`PARTIAL`
+   labels are kept for comparison. Stances were assigned after unblinding, so the
+   author re-checks every one.

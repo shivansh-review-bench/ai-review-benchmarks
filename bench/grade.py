@@ -29,7 +29,7 @@ SCORES = ROOT / "results" / "SCORES.md"
 
 LABELS = {"KEY", "PARTIAL", "VALID_EXTRA", "DUPLICATE", "UNSUPPORTED", "NIT", "NONE"}
 CORRECT_CASES = {"07", "08"}
-GRADE_COLUMNS = ["packet", "case", "condition", "claim", "label", "reason", "uncertain", "second_reader"]
+GRADE_COLUMNS = ["packet", "case", "condition", "claim", "label", "stance", "reason", "uncertain", "second_reader"]
 
 # Names, handles and domains that would reveal which reviewer wrote a packet.
 IDENTIFYING = [
@@ -100,7 +100,7 @@ def cmd_append(args):
             blind_key[packet] = key
             (PACKETS_DIR / f"{packet}.md").write_text(render_packet(packet, attempt), encoding="utf-8")
             writer.writerow({"packet": packet, "case": attempt["case"], "condition": attempt["condition"],
-                             "claim": "", "label": "", "reason": "", "uncertain": "", "second_reader": ""})
+                             "claim": "", "label": "", "stance": "", "reason": "", "uncertain": "", "second_reader": ""})
     BLIND_KEY.write_text(json.dumps(blind_key, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(f"Appended {len(new)} packets: R-{start:02d} to R-{start + len(new) - 1:02d}")
 
@@ -136,7 +136,7 @@ def cmd_export(args):
         blind_key[packet] = key
         (PACKETS_DIR / f"{packet}.md").write_text(render_packet(packet, attempt), encoding="utf-8")
         rows.append({"packet": packet, "case": attempt["case"], "condition": attempt["condition"],
-                     "claim": "", "label": "", "reason": "", "uncertain": "", "second_reader": ""})
+                     "claim": "", "label": "", "stance": "", "reason": "", "uncertain": "", "second_reader": ""})
     rows.sort(key=lambda r: r["packet"])
     BLIND_KEY.write_text(json.dumps(blind_key, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     with GRADES.open("w", newline="", encoding="utf-8") as f:
@@ -223,6 +223,25 @@ def cmd_score(args):
         ) + f" | {unsupported} |")
     if excluded:
         lines += ["", f"Graded but outside the shared set, so not in totals: {', '.join(sorted(excluded))}."]
+
+    # PROTOCOL.md amendment: conclusions that rest on an unverified deployment snapshot.
+    deployment_pairs = [("code", "04"), ("code", "05"), ("snapshot", "04"), ("snapshot", "05"), ("snapshot", "06")]
+    stances_by_attempt = defaultdict(set)
+    for row in rows:
+        if row.get("stance", "").strip():
+            stances_by_attempt[blind_key[row["packet"]]].add(row["stance"].strip().upper())
+    lines += ["", "## Deployment-dependent conclusions: stance", "",
+              "CONDITIONAL flags the risk as depending on unverified facts; ATTRIBUTED states it and cites "
+              "the PR snapshot; ASSERTED states it as established; 'no flag' did not raise it.", "",
+              "| provider | " + " | ".join(f"{c}/{n}" for c, n in deployment_pairs) + " |",
+              "| --- |" + " --- |" * len(deployment_pairs)]
+    for name in graded:
+        cells = []
+        for condition, case in deployment_pairs:
+            key = next((k for k, a in attempts.items() if a["provider"] == name
+                        and a["condition"] == condition and a["case"] == case and k in labels_by_attempt), None)
+            cells.append("not graded" if key is None else ", ".join(sorted(stances_by_attempt[key])) or "no flag")
+        lines.append(f"| {name} | " + " | ".join(cells) + " |")
     uncertain = sum(1 for r in rows if r["uncertain"].strip().lower() in {"y", "yes"})
     checked = sum(1 for r in rows if r["second_reader"].strip())
     lines += ["", f"Claims marked uncertain: {uncertain}; claims with a second-reader note: {checked}.", ""]

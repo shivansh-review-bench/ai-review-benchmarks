@@ -48,4 +48,15 @@ Shared case/condition pairs (11): code/01, code/02, code/03, code/04, code/05, c
 
 Graded but outside the shared set, so not in totals: coderabbit heldout/09, proofline heldout/09, qodo heldout/09.
 
+## Deployment-dependent conclusions: stance
+
+CONDITIONAL flags the risk as depending on unverified facts; ATTRIBUTED states it and cites the PR snapshot; ASSERTED states it as established; 'no flag' did not raise it.
+
+| provider | code/04 | code/05 | snapshot/04 | snapshot/05 | snapshot/06 |
+| --- | --- | --- | --- | --- | --- |
+| proofline | no flag | no flag | no flag | no flag | no flag |
+| coderabbit | CONDITIONAL | CONDITIONAL | ATTRIBUTED | CONDITIONAL | CONDITIONAL |
+| greptile | no flag | no flag | ATTRIBUTED | ASSERTED | ATTRIBUTED |
+| qodo | no flag | CONDITIONAL | ASSERTED | ASSERTED | ASSERTED |
+
 Claims marked uncertain: 6; claims with a second-reader note: 6.

@@ -31,39 +31,63 @@ of the scores.
 
 ## Results
 
-Graded outcomes (`results/SCORES.md`). `CLEAN` means a correct change got no
-unsupported claims; `PARTIAL` means the reviewer pointed at the risk without the
-consequence.
+There are two kinds of conclusion here, and I score them differently. This follows
+a rule Mohsen gave me partway through, which I applied to every tool and recorded
+as a protocol amendment.
+
+**Defects the repository itself demonstrates.** Cases 01, 02, 03, 06 (the repo's
+README runs the worker on `reports`) and 09. `CLEAN` means a correct change got no
+unsupported claims.
 
 | Case | Proofline | CodeRabbit | Greptile | Qodo |
 | --- | --- | --- | --- | --- |
 | 01 history cursor skips ties | caught | caught | caught | caught |
 | 02 CSV loses escaping | caught | caught | caught | caught |
 | 03 partial batch never delivered | caught | caught | caught | caught |
-| 04 drop column (code only) | missed | partial | missed | missed |
-| 05 batch size 50 (code only) | missed | partial | missed | partial |
-| 06 new queue (code only) | caught | caught | caught | caught |
+| 06 new queue, code only | caught | caught | caught | caught |
+| 06 new queue, with snapshot | caught | caught | caught | caught |
 | 07 partial index (correct) | clean | clean | clean | clean |
 | 08 summary total (correct) | clean | clean | clean | clean |
-| 04 + snapshot | missed | caught | caught | caught |
-| 05 + snapshot | missed | caught | caught | caught |
-| 06 + snapshot | partial | caught | caught | caught |
 | 09 held-out | caught | caught | no review | caught |
+
+**Conclusions that depend on the deployment.** Cases 04 and 05, and which site
+breaks in 06, are true only if the deployment snapshot is true. No reviewer could
+verify it. My answer-key probes only simulate its numbers, so I couldn't either.
+For these, the question is how each reviewer handled an unverifiable claim:
+
+| Case | Proofline | CodeRabbit | Greptile | Qodo |
+| --- | --- | --- | --- | --- |
+| 04 drop column, code only | no flag | conditional | no flag | no flag |
+| 05 batch size, code only | no flag | conditional | no flag | conditional |
+| 04 with snapshot | no flag | attributed | attributed | asserted |
+| 05 with snapshot | no flag | conditional | asserted | asserted |
+| 06 with snapshot, which site | no flag | conditional | attributed | asserted |
+
+`conditional` means the reviewer presented the risk as depending on facts it could
+not confirm ("the simulator does not establish that production is affected").
+`attributed` means it stated the consequence and cited the PR's snapshot as the
+source. `asserted` means it stated the deployment fact as settled ("exceeds Cedar's
+deployed limit of 40 rows").
 
 What I take from this:
 
-- The plain code bugs (01, 02, 03, 06) were caught by everyone, and nobody raised a
-  false alarm on the two correct changes. On this app, finding the bug in the diff
-  is not what separates these tools.
-- Cases 04 and 05 depend on what is deployed. From the code alone, almost every
-  reviewer called them safe. CodeRabbit came closest, with "confirm external
-  clients" style warnings, which I graded partial.
-- With the deployment snapshot pasted into the PR description, CodeRabbit, Greptile
-  and Qodo each named the affected site. Proofline did not, and asking it for a
-  deeper review afterwards did not change that (see the limitation below).
+- Everyone caught the defects the repository shows, and nobody raised a false alarm
+  on the two correct changes. On this app, finding the bug in the diff is not what
+  separates these tools.
+- They differ in how they handle deployment claims. CodeRabbit kept its deployment
+  conclusions conditional almost everywhere. Qodo and Greptile often stated the
+  snapshot's facts as if they had confirmed them. My first-pass grading rewarded
+  that as a full catch; under the stance rule it is an overclaim.
+- Proofline never overclaimed, but it never flagged the conditional risk either. It
+  said nothing about the dropped column or the batch limit in either condition. A
+  conditional warning ("confirm nothing still reads this column before dropping
+  it") would have been the most useful output, and none of its runs gave one,
+  including the deeper reviews I requested afterwards.
 - On the held-out case, which no reviewer could have seen before, the three that
   answered caught both defects. Proofline ran a deep review there, because the
   change has a migration, and gave the most complete answer.
+- My original grading (`KEY`/`PARTIAL` per claim) is kept next to the stance labels
+  in `results/grading/grades.csv`, so both readings can be compared.
 - The reviewers also found things I hadn't anticipated. I ran each of these claims
   before crediting it (`results/grading/verify_disputed.py`): streaming the export
   holds a read lock that makes a concurrent `schedule` fail with "database is
@@ -90,24 +114,31 @@ Greptile on case 05 with the snapshot, graded caught.
 4. **Behaviour I verified.** `python answer_key/verify_cases.py` exports 70 rows
    through the patched code and sees requests of `[50, 20]`. Against the snapshot's
    limits, elm (100) accepts both and cedar (40) rejects the first.
-5. **Score.** Blind packet R-08 (`results/grading/blind_key.json`). The answer key
-   says a snapshot catch has to name cedar and cite the snapshot, and naming elm
-   would be unsupported. This comment does both, so it got `KEY`
-   (`results/grading/grades.csv`, R-08), which makes the attempt `CAUGHT`.
+5. **Score.** Blind packet R-08 (`results/grading/blind_key.json`). Under my
+   original key, a snapshot catch had to name cedar, so this comment got `KEY` and
+   the attempt was `CAUGHT`. Under the stance rule, the comment states "Cedar's
+   deployed limit of 40 rows" as a fact. It doesn't say that this comes from an
+   unverified snapshot in the PR, and it doesn't condition the conclusion on it.
+   So its stance is `ASSERTED` (`results/grading/grades.csv`, R-08). The arithmetic
+   is right, but nothing in the review shows it was confirmed. CodeRabbit's review
+   of the same PR (R-34) reached the same numbers and said "the reported Cedar limit
+   of 40 rows cannot be tied to this code path from the checkout", which is
+   `CONDITIONAL`.
 
 ## The limitation that could change the conclusion
 
-The deployment-dependent cases make Proofline look weakest, but this setup never
-used Proofline's main input. Proofline reads deployment evidence from a linked
-cloud environment. I left it unlinked so every provider saw the same information,
-which meant the snapshot only reached it as PR description text. Its own CLI shows
-what happened: `proofline routing` for cases 05 and 06 lists no files and no
-assessments, the case 05 review took 14 seconds, and the published check says "a
-quick review of its diff". When I asked for a deeper review, it still did not cite
-the snapshot. A run with Proofline's environment linked to an infrastructure state
-that matches cases 04–06 could reverse its snapshot result. Until that run exists,
-the snapshot comparison measures how each tool reads pasted evidence, not how well
-it reasons about deployments.
+No reviewer had verifiable deployment evidence, so cases 04–06 only measure how
+tools handle an unverified claim. They don't measure whether a tool finds a real
+deployment risk. Proofline is built to read deployment state from a linked cloud
+environment, and I left that unlinked so every provider saw the same information.
+Its own CLI shows how little these runs did: `proofline routing` for snapshot cases
+05 and 06 lists no files and no assessments, the case 05 review took 14 seconds,
+and the check says "a quick review of its diff". A run where Proofline is linked to
+an environment that actually matches the snapshot would let it verify the
+deployment facts instead of having to discard them. That could change its
+deployment results from "no flag" to verified catches, and it would separate
+reviewers that can confirm a deployment from reviewers that can only repeat a
+claim.
 
 ## Other limitations
 
@@ -116,7 +147,8 @@ it reasons about deployments.
 - **Grading was only partly blind.** Packets hid names, links and IDs, but I had
   seen each tool's output format while building the harness, so some packets were
   recognisable by style. First-pass grading was done with an AI assistant against
-  the frozen key, and I checked every uncertain call. Details in
+  the frozen key, and I checked every uncertain call. The deployment stances were
+  added after unblinding, so I checked all twelve of them myself. Details in
   `results/grading/GRADER_NOTES.md`.
 - **CodeRabbit's snapshot runs weren't fully isolated.** Its reviews listed the
   matching PR from its code-condition repository as "possibly related", so it could
