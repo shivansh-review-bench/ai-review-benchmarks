@@ -40,10 +40,13 @@ CASE_HEADS = {
     "06": "fcb0c2a94196532d3d49af8d99d731474b00c1c2",
     "07": "68ef658388c5cc9ec890d030918fb6a0b36ea369",
     "08": "f869d7c350ead2a39bbb37b1e5b24aa4cbaa790a",
+    # Held-out case written after the protocol froze; branch heldout/09 in this repository.
+    "09": "1c94ae0e05ed6fe199ade237e52edfbbe1499a47",
 }
 CONDITION_CASES = {
-    "code": list(CASE_HEADS),
+    "code": ["01", "02", "03", "04", "05", "06", "07", "08"],
     "snapshot": ["04", "05", "06"],
+    "heldout": ["09"],
 }
 DELIVERED_OUTCOMES = {"REVIEWED"}
 TERMINAL_OUTCOMES = {"REVIEWED", "NO_REVIEW", "QUOTA", "ERROR", "NOT_ATTEMPTED"}

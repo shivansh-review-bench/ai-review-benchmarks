@@ -85,6 +85,26 @@ def render_packet(packet, attempt):
     return "\n".join(parts)
 
 
+def cmd_append(args):
+    """Add packets for reviewed attempts collected after the first export, in shuffled order."""
+    blind_key = json.loads(BLIND_KEY.read_text(encoding="utf-8"))
+    attempts = bench.load_attempts()
+    known = set(blind_key.values())
+    new = [(k, a) for k, a in sorted(attempts.items()) if a["outcome"] == "REVIEWED" and k not in known]
+    random.Random(secrets.randbits(64)).shuffle(new)
+    start = max(int(p.split("-")[1]) for p in blind_key) + 1
+    with GRADES.open("a", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=GRADE_COLUMNS)
+        for number, (key, attempt) in enumerate(new, start=start):
+            packet = f"R-{number:02d}"
+            blind_key[packet] = key
+            (PACKETS_DIR / f"{packet}.md").write_text(render_packet(packet, attempt), encoding="utf-8")
+            writer.writerow({"packet": packet, "case": attempt["case"], "condition": attempt["condition"],
+                             "claim": "", "label": "", "reason": "", "uncertain": "", "second_reader": ""})
+    BLIND_KEY.write_text(json.dumps(blind_key, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    print(f"Appended {len(new)} packets: R-{start:02d} to R-{start + len(new) - 1:02d}")
+
+
 def cmd_rebuild(args):
     """Re-render packets under the existing blind key, leaving grades.csv untouched."""
     blind_key = json.loads(BLIND_KEY.read_text(encoding="utf-8"))
@@ -217,8 +237,9 @@ def main():
     export.add_argument("--force", action="store_true")
     commands.add_parser("score")
     commands.add_parser("rebuild", help="re-render packets with the existing blind key")
+    commands.add_parser("append", help="add packets for attempts reviewed after the first export")
     args = parser.parse_args()
-    {"export": cmd_export, "score": cmd_score, "rebuild": cmd_rebuild}[args.command](args)
+    {"export": cmd_export, "score": cmd_score, "rebuild": cmd_rebuild, "append": cmd_append}[args.command](args)
 
 
 if __name__ == "__main__":
