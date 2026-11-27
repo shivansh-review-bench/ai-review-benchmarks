@@ -16,6 +16,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -59,8 +60,15 @@ def run(cmd, cwd=ROOT, capture=True):
     return result.stdout.strip() if capture else ""
 
 
-def gh_json(*args):
-    return json.loads(run(["gh", *args]) or "null")
+def gh_json(*args, attempts=4):
+    """Read-only GitHub calls retry, because a truncated response should not abort a whole batch."""
+    for attempt in range(1, attempts + 1):
+        try:
+            return json.loads(run(["gh", *args]) or "null")
+        except (RuntimeError, json.JSONDecodeError) as error:
+            if attempt == attempts or "HTTP 404" in str(error) or "HTTP 403" in str(error):
+                raise
+            time.sleep(2 ** attempt)
 
 
 def load_attempts():
