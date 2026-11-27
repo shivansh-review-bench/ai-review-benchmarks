@@ -89,3 +89,27 @@ disagreements and their resolution are recorded.
 
 At least one disputed or surprising claim is checked by running the code, and
 the probe, its output and the final label are included in the report.
+
+## Amendments
+
+Each amendment is dated, gives its reason, and states whether any recorded
+outcome changed. The text above is left as frozen in commit `255005f`.
+
+**2026-11-27 — run repository names.** The isolation section says
+`run-<provider>-<condition>`. The harness has always created
+`reports-<provider>-<condition>`, with `-r2`, `-r3`… for repeats; the neutral
+`reports-` prefix keeps the word "run" out of what a reviewer sees. Found by
+Proofline's review of the submission PR. Naming only; no outcome changed.
+
+**2026-11-27 — when edited review content counts.** A comment first collected
+after it had already been edited (placeholder → review) was dated to its
+creation, which made some reviews look up to two minutes faster than proven.
+Content now counts from the later of creation and last update unless an earlier
+version was captured. Found by Proofline's review of the submission PR.
+`python bench/bench.py rescore` re-applied the rule offline: 21 first-review
+times moved later (largest: CodeRabbit snapshot 05, 21:46:19 → 21:48:24); no
+outcome changed and no scored item left its window.
+
+**2026-11-27 — trigger time for recovered PRs.** For `pr_opened`, the window now
+starts at the PR's creation time even when `open` adopts a PR it did not record.
+No attempt in this batch was recovered; no outcome changed.

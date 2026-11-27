@@ -67,6 +67,10 @@ python bench/bench.py mark --attempt NAME/code/r1/03 --outcome QUOTA --note "wha
 
 Outcomes: `REVIEWED`, `PENDING`, `NO_REVIEW`, `QUOTA`, `ERROR`, `NOT_ATTEMPTED`.
 
+After changing a timing rule, `python bench/bench.py rescore` re-applies it to the
+stored raw reviews without contacting GitHub and prints every attempt whose
+first-review time, scored items or outcome changed.
+
 ## Repeat a run
 
 `--run r2` creates `reports-NAME-CONDITION-r2` and marks its attempts as repeats.
@@ -78,6 +82,7 @@ A fresh repository keeps the first run's PRs and comments out of the repeat.
 python bench/grade.py export     # once; refuses to overwrite a started grades.csv
 # fill results/grading/grades.csv without opening blind_key.json
 python bench/grade.py score      # validates labels and reasons, unblinds, writes SCORES.md
+python bench/grade.py rebuild    # re-render packets under the same blind key after an anonymiser fix
 ```
 
 ## Trace a score back to the original review

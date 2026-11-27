@@ -19,10 +19,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 APP_FILES = ["reports.py", "console.py", "migrations"]
 
+# Patched modules read their migrations lazily, so the copies must outlive load_case.
+# The process-wide directory is removed when the interpreter exits, pass or fail.
+SCRATCH = tempfile.TemporaryDirectory(prefix="verify-cases-", ignore_cleanup_errors=True)
+
 
 def load_case(case):
     """Return the `reports` module with the case patch applied in a temp dir."""
-    workdir = Path(tempfile.mkdtemp(prefix=f"case{case}-"))
+    workdir = Path(tempfile.mkdtemp(prefix=f"case{case}-", dir=SCRATCH.name))
     for name in APP_FILES:
         source = ROOT / name
         if source.is_dir():

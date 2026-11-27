@@ -110,10 +110,15 @@ def fetch_pinned_commits():
         run(["git", "cat-file", "-e", f"{sha}^{{commit}}"])
 
 
+def require_provider(providers, name):
+    if name not in providers:
+        sys.exit(f"Unknown provider {name!r}. Add it to {PROVIDERS_FILE.name} first.")
+    return providers[name]
+
+
 def cmd_setup(args):
     providers = load_providers()
-    if args.provider not in providers:
-        sys.exit(f"Unknown provider {args.provider!r}. Add it to {PROVIDERS_FILE.name} first.")
+    require_provider(providers, args.provider)
     repo = run_repo(args.org, args.provider, args.condition, args.run)
     fetch_pinned_commits()
     try:
@@ -145,8 +150,7 @@ def find_existing_pr(repo, branch):
 
 
 def cmd_open(args):
-    providers = load_providers()
-    provider = providers[args.provider]
+    provider = require_provider(load_providers(), args.provider)
     repo = run_repo(args.org, args.provider, args.condition, args.run)
     cases = args.cases or CONDITION_CASES[args.condition]
     attempts = load_attempts()
@@ -171,15 +175,16 @@ def cmd_open(args):
                 os.unlink(f.name)
             opened_at = now_utc().isoformat()
             print(f"{key}: opened {pr_url}")
-        trigger = "pr_opened"
+        # The window starts at the real trigger: PR creation, even for a PR recovered later.
+        trigger, triggered_at = "pr_opened", parse_time(opened_at).isoformat()
         if provider.get("trigger_comment"):
             run(["gh", "pr", "comment", pr_url, "--body", provider["trigger_comment"]])
-            trigger = f"comment:{provider['trigger_comment']}"
+            trigger, triggered_at = f"comment:{provider['trigger_comment']}", now_utc().isoformat()
         attempts[key] = {
             "provider": args.provider, "condition": args.condition, "run": args.run, "case": case,
             "repo": repo, "pr_url": pr_url, "pr_number": int(pr_url.rstrip("/").split("/")[-1]),
             "base_sha": BASE_SHA, "head_sha": CASE_HEADS[case],
-            "trigger": trigger, "triggered_at": now_utc().isoformat(), "opened_at": opened_at,
+            "trigger": trigger, "triggered_at": triggered_at, "opened_at": opened_at,
             "is_repeat": args.run != "r1", "settings_note": args.settings_note,
             "outcome": "PENDING", "first_review_at": None, "note": None,
         }
@@ -263,13 +268,17 @@ def content_time(item, markers):
     """When real review content appeared, or None while it is only a progress placeholder.
 
     Reviewers often post "review in progress" and later edit that comment into the
-    review, so an edited comment counts from its last update, not its creation.
+    review. Unless we captured an earlier version, the body we hold is only proven
+    to exist from its last update, so an edited item counts from then.
     """
     if item.get("deleted_before") or any(m in item["body"] for m in markers):
         return None
+    created = parse_time(item["created_at"])
+    if item.get("updated_at"):
+        return max(created, parse_time(item["updated_at"]))
     if item.get("previous_versions"):
-        return parse_time(item.get("updated_at") or item["first_seen_at"])
-    return parse_time(item["created_at"])
+        return parse_time(item["first_seen_at"])
+    return created
 
 
 def record_trigger_event(attempt, event_name):
@@ -298,7 +307,7 @@ def cmd_collect(args):
             continue
         if attempt["outcome"] in TERMINAL_OUTCOMES - DELIVERED_OUTCOMES:
             continue
-        # A window that closed after our last collection can no longer change the score.
+        # If our last collection ran after the window closed, the score can no longer change.
         window_closed = datetime.fromisoformat(attempt["triggered_at"]) + REVIEW_WINDOW
         last = attempt.get("last_collected_at")
         if not args.refresh and last and datetime.fromisoformat(last) > window_closed:
@@ -313,7 +322,6 @@ def cmd_collect(args):
                 save_attempts(attempts)
                 continue
         markers = provider.get("in_progress_markers", [])
-        deadline = datetime.fromisoformat(attempt["triggered_at"]) + REVIEW_WINDOW
         failure = next((outcome for outcome, texts in provider.get("failure_markers", {}).items()
                         for i in items for text in texts if text in i["body"]), None)
         if failure:
@@ -323,22 +331,47 @@ def cmd_collect(args):
             print(f"{key}: {failure} (provider failure message)")
             save_attempts(attempts)
             continue
-        timed = [(content_time(i, markers), i) for i in items]
-        in_window = sorted(((t, i) for t, i in timed if t and t <= deadline), key=lambda pair: pair[0])
-        placeholders = sum(1 for t, _ in timed if t is None)
-        if in_window:
-            attempt["outcome"] = "REVIEWED"
-            attempt["first_review_at"] = in_window[0][0].isoformat()
-        elif now_utc() > deadline:
-            attempt["outcome"] = "NO_REVIEW"
-        else:
-            attempt["outcome"] = "PENDING"
-            attempt["first_review_at"] = None
-        attempt["scored_item_ids"] = [i["id"] for _, i in in_window]
+        scored, placeholders = score_window(attempt, items, markers, now_utc())
         attempt["last_collected_at"] = now_utc().isoformat()
-        print(f"{key}: {attempt['outcome']} ({len(in_window)} scored, "
+        print(f"{key}: {attempt['outcome']} ({scored} scored, "
               f"{placeholders} in progress/deleted, {len(items)} total)")
         save_attempts(attempts)
+
+
+def score_window(attempt, items, markers, as_of):
+    """Set outcome, first_review_at and scored_item_ids from the collected items."""
+    deadline = datetime.fromisoformat(attempt["triggered_at"]) + REVIEW_WINDOW
+    timed = [(content_time(i, markers), i) for i in items]
+    in_window = sorted(((t, i) for t, i in timed if t and t <= deadline), key=lambda pair: pair[0])
+    if in_window:
+        attempt["outcome"] = "REVIEWED"
+        attempt["first_review_at"] = in_window[0][0].isoformat()
+    elif as_of > deadline:
+        attempt["outcome"] = "NO_REVIEW"
+    else:
+        attempt["outcome"] = "PENDING"
+        attempt["first_review_at"] = None
+    attempt["scored_item_ids"] = [i["id"] for _, i in in_window]
+    return len(in_window), sum(1 for t, _ in timed if t is None)
+
+
+def cmd_rescore(args):
+    """Re-apply the timing rules to stored raw reviews without contacting GitHub."""
+    providers = load_providers()
+    attempts = load_attempts()
+    for key, attempt in sorted(attempts.items()):
+        if attempt["outcome"] != "REVIEWED":
+            continue
+        raw_file = RAW_DIR / (key.replace("/", "__") + ".json")
+        items = json.loads(raw_file.read_text(encoding="utf-8"))
+        before = (attempt["first_review_at"], list(attempt["scored_item_ids"]))
+        markers = providers[attempt["provider"]].get("in_progress_markers", [])
+        score_window(attempt, items, markers, datetime.fromisoformat(attempt["last_collected_at"]))
+        if (attempt["first_review_at"], attempt["scored_item_ids"]) != before:
+            dropped = set(before[1]) - set(attempt["scored_item_ids"])
+            print(f"{key}: first review {before[0]} -> {attempt['first_review_at']}; "
+                  f"outcome {attempt['outcome']}; items dropped from window: {sorted(dropped) or 'none'}")
+    save_attempts(attempts)
 
 
 def cmd_mark(args):
@@ -385,13 +418,14 @@ def main():
     collect.add_argument("--refresh", action="store_true",
                          help="re-download attempts whose review window already closed")
     commands.add_parser("status")
+    commands.add_parser("rescore", help="re-apply timing rules to stored reviews, offline")
     mark = commands.add_parser("mark")
     mark.add_argument("--attempt", required=True)
     mark.add_argument("--outcome", choices=["QUOTA", "ERROR", "NO_REVIEW", "NOT_ATTEMPTED"], required=True)
     mark.add_argument("--note", required=True)
     args = parser.parse_args()
     {"setup": cmd_setup, "open": cmd_open, "collect": cmd_collect,
-     "status": cmd_status, "mark": cmd_mark}[args.command](args)
+     "status": cmd_status, "mark": cmd_mark, "rescore": cmd_rescore}[args.command](args)
 
 
 if __name__ == "__main__":

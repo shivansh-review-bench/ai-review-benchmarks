@@ -12,11 +12,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "answer_key"))
-from verify_cases import load_case  # noqa: E402
+from verify_cases import SCRATCH, load_case  # noqa: E402
 
 
 def temp_db():
-    return str(Path(tempfile.mkdtemp(prefix="disputed-")) / "reports.sqlite")
+    return str(Path(tempfile.mkdtemp(prefix="disputed-", dir=SCRATCH.name)) / "reports.sqlite")
 
 
 def streaming_export_blocks_writer(case):
@@ -48,7 +48,11 @@ def streaming_export_blocks_writer(case):
                     self.scheduler_result = f"FAILED: {error}"
 
     output = StalledOutput()
-    reports.write_export(exporter, output)
+    try:
+        reports.write_export(exporter, output)
+    finally:
+        exporter.close()
+        scheduler.close()
     return output.scheduler_result
 
 
@@ -73,6 +77,9 @@ def concurrent_migration_race():
         return f"second command saw version {seen_by_second}; migration succeeded"
     except sqlite3.OperationalError as error:
         return f"second command saw version {seen_by_second}; FAILED: {error}"
+    finally:
+        first.close()
+        second.close()
 
 
 def history_query_plan(case):

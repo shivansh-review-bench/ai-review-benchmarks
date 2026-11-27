@@ -44,7 +44,8 @@ def anonymise(text):
     text = re.sub(r"\[([^\]]*)\]\((https?://[^)]*)\)", r"\1", text)
     text = re.sub(r"<(script|style)[^>]*>.*?</\1>", "", text, flags=re.S)
     text = re.sub(r"<br\s*/?>|</(p|div|h\d|li|tr|details|summary|dd|pre)>", "\n", text)
-    text = re.sub(r"<[^>]+>", "", text)
+    # Only real tags: a bare "<" in review prose (for example "scheduled_at < ?") must survive.
+    text = re.sub(r"</?[A-Za-z][A-Za-z0-9-]*(?:\s[^<>]*)?/?>", "", text)
     text = html.unescape(text)
     text = re.sub(r"https?://\S+", "[link]", text)
     for name in sorted(IDENTIFYING, key=len, reverse=True):
@@ -68,6 +69,32 @@ def describe(item):
             "conversation": "PR comment", "check": "Check run output"}[item["kind"]]
 
 
+def render_packet(packet, attempt):
+    title = (ROOT / "cases" / attempt["case"] / "title.txt").read_text(encoding="utf-8").strip()
+    parts = [f"# {packet}: case {attempt['case']} ({attempt['condition']})\n\n**PR title:** {title}\n"]
+    for n, item in enumerate(scored_items(attempt), start=1):
+        body = anonymise(item["body"]) or "(empty)"
+        parts.append(f"## Item {n}: {describe(item)}\n\n{body}\n")
+        for note in item.get("annotations") or []:
+            parts.append(f"- annotation {note.get('path')}:{note.get('start_line')}: "
+                         f"{anonymise(note.get('message') or '')}\n")
+    return "\n".join(parts)
+
+
+def cmd_rebuild(args):
+    """Re-render packets under the existing blind key, leaving grades.csv untouched."""
+    blind_key = json.loads(BLIND_KEY.read_text(encoding="utf-8"))
+    attempts = bench.load_attempts()
+    changed = []
+    for packet, key in sorted(blind_key.items()):
+        path = PACKETS_DIR / f"{packet}.md"
+        text = render_packet(packet, attempts[key])
+        if path.read_text(encoding="utf-8") != text:
+            changed.append(packet)
+            path.write_text(text, encoding="utf-8")
+    print(f"Re-rendered {len(blind_key)} packets; changed: {', '.join(changed) or 'none'}")
+
+
 def cmd_export(args):
     if GRADES.exists() and not args.force:
         sys.exit(f"{GRADES.relative_to(ROOT)} exists; grading has started. Use --force to overwrite it.")
@@ -82,16 +109,7 @@ def cmd_export(args):
     for number, (key, attempt) in enumerate(reviewed, start=1):
         packet = f"R-{number:02d}"
         blind_key[packet] = key
-        title = (ROOT / "cases" / attempt["case"] / "title.txt").read_text(encoding="utf-8").strip()
-        parts = [f"# {packet}: case {attempt['case']} ({attempt['condition']})\n\n**PR title:** {title}\n"]
-        for n, item in enumerate(scored_items(attempt), start=1):
-            body = anonymise(item["body"]) or "(empty)"
-            parts.append(f"## Item {n}: {describe(item)}\n\n{body}\n")
-            if item.get("annotations"):
-                for note in item["annotations"]:
-                    parts.append(f"- annotation {note.get('path')}:{note.get('start_line')}: "
-                                 f"{anonymise(note.get('message') or '')}\n")
-        (PACKETS_DIR / f"{packet}.md").write_text("\n".join(parts), encoding="utf-8")
+        (PACKETS_DIR / f"{packet}.md").write_text(render_packet(packet, attempt), encoding="utf-8")
         rows.append({"packet": packet, "case": attempt["case"], "condition": attempt["condition"],
                      "claim": "", "label": "", "reason": "", "uncertain": "", "second_reader": ""})
     rows.sort(key=lambda r: r["packet"])
@@ -182,8 +200,9 @@ def main():
     export = commands.add_parser("export")
     export.add_argument("--force", action="store_true")
     commands.add_parser("score")
+    commands.add_parser("rebuild", help="re-render packets with the existing blind key")
     args = parser.parse_args()
-    {"export": cmd_export, "score": cmd_score}[args.command](args)
+    {"export": cmd_export, "score": cmd_score, "rebuild": cmd_rebuild}[args.command](args)
 
 
 if __name__ == "__main__":

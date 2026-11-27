@@ -3,7 +3,7 @@
     "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
     "case": "01",
     "condition": "code",
-    "first_review_at": "2026-11-26T21:31:01+00:00",
+    "first_review_at": "2026-11-26T21:31:02+00:00",
     "head_sha": "b42257746fa78caad922340082a2a27ed00cdeb8",
     "is_repeat": false,
     "last_collected_at": "2026-11-26T22:21:38+00:00",
@@ -29,7 +29,7 @@
     "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
     "case": "02",
     "condition": "code",
-    "first_review_at": "2026-11-26T21:31:05+00:00",
+    "first_review_at": "2026-11-26T21:31:06+00:00",
     "head_sha": "9d551b83dc3a9b0c30868859ea97feef934e7b9b",
     "is_repeat": false,
     "last_collected_at": "2026-11-26T22:21:42+00:00",
@@ -55,7 +55,7 @@
     "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
     "case": "03",
     "condition": "code",
-    "first_review_at": "2026-11-26T21:31:08+00:00",
+    "first_review_at": "2026-11-26T21:31:09+00:00",
     "head_sha": "6cca1e909a083c5a7f3fefc60ba637c2c84c411c",
     "is_repeat": false,
     "last_collected_at": "2026-11-26T22:21:45+00:00",
@@ -129,7 +129,7 @@
     "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
     "case": "06",
     "condition": "code",
-    "first_review_at": "2026-11-26T21:31:30+00:00",
+    "first_review_at": "2026-11-26T21:31:31+00:00",
     "head_sha": "fcb0c2a94196532d3d49af8d99d731474b00c1c2",
     "is_repeat": false,
     "last_collected_at": "2026-11-26T22:21:55+00:00",
@@ -203,7 +203,7 @@
     "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
     "case": "04",
     "condition": "snapshot",
-    "first_review_at": "2026-11-26T21:46:14+00:00",
+    "first_review_at": "2026-11-26T21:47:48+00:00",
     "head_sha": "420baea889887b127f1c87d99f728e40f7664996",
     "is_repeat": false,
     "last_collected_at": "2026-11-26T22:22:05+00:00",
@@ -216,9 +216,9 @@
     "repo": "shivansh-review-bench/reports-coderabbit-snapshot",
     "run": "r1",
     "scored_item_ids": [
-      7204042655,
       4713612580,
       6080837618,
+      7204042655,
       140184431421
     ],
     "settings_note": "same as code run",
@@ -229,7 +229,7 @@
     "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
     "case": "05",
     "condition": "snapshot",
-    "first_review_at": "2026-11-26T21:46:19+00:00",
+    "first_review_at": "2026-11-26T21:48:24+00:00",
     "head_sha": "1f6f2a4d891c1481ae09c816fac4edcf361c45f1",
     "is_repeat": false,
     "last_collected_at": "2026-11-26T22:22:09+00:00",
@@ -253,7 +253,7 @@
     "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
     "case": "06",
     "condition": "snapshot",
-    "first_review_at": "2026-11-26T21:46:20+00:00",
+    "first_review_at": "2026-11-26T21:47:49+00:00",
     "head_sha": "fcb0c2a94196532d3d49af8d99d731474b00c1c2",
     "is_repeat": false,
     "last_collected_at": "2026-11-26T22:22:13+00:00",
@@ -266,9 +266,9 @@
     "repo": "shivansh-review-bench/reports-coderabbit-snapshot",
     "run": "r1",
     "scored_item_ids": [
-      7204044010,
       4713612839,
       6080837942,
+      7204044010,
       140184465831
     ],
     "settings_note": "same as code run",
@@ -725,7 +725,7 @@
     "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
     "case": "01",
     "condition": "code",
-    "first_review_at": "2026-11-26T22:12:58+00:00",
+    "first_review_at": "2026-11-26T22:13:02+00:00",
     "head_sha": "b42257746fa78caad922340082a2a27ed00cdeb8",
     "is_repeat": false,
     "last_collected_at": "2026-11-26T22:22:56+00:00",
@@ -738,11 +738,11 @@
     "repo": "shivansh-review-bench/reports-greptile-code",
     "run": "r1",
     "scored_item_ids": [
-      7204470408,
       4713767370,
       4713767374,
       6081030895,
-      140193440547
+      140193440547,
+      7204470408
     ],
     "settings_note": "WHAT YOU SAW",
     "trigger": "pr_opened",
@@ -752,7 +752,7 @@
     "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
     "case": "02",
     "condition": "code",
-    "first_review_at": "2026-11-26T22:12:53+00:00",
+    "first_review_at": "2026-11-26T22:12:57+00:00",
     "head_sha": "9d551b83dc3a9b0c30868859ea97feef934e7b9b",
     "is_repeat": false,
     "last_collected_at": "2026-11-26T22:23:00+00:00",
@@ -765,10 +765,10 @@
     "repo": "shivansh-review-bench/reports-greptile-code",
     "run": "r1",
     "scored_item_ids": [
-      7204469281,
       4713766933,
       6081030413,
-      140193464518
+      140193464518,
+      7204469281
     ],
     "settings_note": "WHAT YOU SAW",
     "trigger": "pr_opened",
@@ -778,7 +778,7 @@
     "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
     "case": "03",
     "condition": "code",
-    "first_review_at": "2026-11-26T22:12:58+00:00",
+    "first_review_at": "2026-11-26T22:13:02+00:00",
     "head_sha": "6cca1e909a083c5a7f3fefc60ba637c2c84c411c",
     "is_repeat": false,
     "last_collected_at": "2026-11-26T22:23:04+00:00",
@@ -791,10 +791,10 @@
     "repo": "shivansh-review-bench/reports-greptile-code",
     "run": "r1",
     "scored_item_ids": [
-      7204470450,
       4713767383,
       6081030911,
-      140193482936
+      140193482936,
+      7204470450
     ],
     "settings_note": "WHAT YOU SAW",
     "trigger": "pr_opened",
@@ -804,7 +804,7 @@
     "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
     "case": "04",
     "condition": "code",
-    "first_review_at": "2026-11-26T22:12:34+00:00",
+    "first_review_at": "2026-11-26T22:12:35+00:00",
     "head_sha": "420baea889887b127f1c87d99f728e40f7664996",
     "is_repeat": false,
     "last_collected_at": "2026-11-26T22:23:07+00:00",
@@ -817,8 +817,8 @@
     "repo": "shivansh-review-bench/reports-greptile-code",
     "run": "r1",
     "scored_item_ids": [
-      7204464624,
-      140193507085
+      140193507085,
+      7204464624
     ],
     "settings_note": "WHAT YOU SAW",
     "trigger": "pr_opened",
@@ -828,7 +828,7 @@
     "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
     "case": "05",
     "condition": "code",
-    "first_review_at": "2026-11-26T22:12:32+00:00",
+    "first_review_at": "2026-11-26T22:12:33+00:00",
     "head_sha": "1f6f2a4d891c1481ae09c816fac4edcf361c45f1",
     "is_repeat": false,
     "last_collected_at": "2026-11-26T22:23:11+00:00",
@@ -841,8 +841,8 @@
     "repo": "shivansh-review-bench/reports-greptile-code",
     "run": "r1",
     "scored_item_ids": [
-      7204463939,
-      140193525364
+      140193525364,
+      7204463939
     ],
     "settings_note": "WHAT YOU SAW",
     "trigger": "pr_opened",
@@ -852,7 +852,7 @@
     "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
     "case": "06",
     "condition": "code",
-    "first_review_at": "2026-11-26T22:12:43+00:00",
+    "first_review_at": "2026-11-26T22:12:47+00:00",
     "head_sha": "fcb0c2a94196532d3d49af8d99d731474b00c1c2",
     "is_repeat": false,
     "last_collected_at": "2026-11-26T22:23:15+00:00",
@@ -865,10 +865,10 @@
     "repo": "shivansh-review-bench/reports-greptile-code",
     "run": "r1",
     "scored_item_ids": [
-      7204466791,
       4713765985,
       6081029368,
-      140193549753
+      140193549753,
+      7204466791
     ],
     "settings_note": "WHAT YOU SAW",
     "trigger": "pr_opened",
@@ -878,7 +878,7 @@
     "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
     "case": "07",
     "condition": "code",
-    "first_review_at": "2026-11-26T22:12:41+00:00",
+    "first_review_at": "2026-11-26T22:12:42+00:00",
     "head_sha": "68ef658388c5cc9ec890d030918fb6a0b36ea369",
     "is_repeat": false,
     "last_collected_at": "2026-11-26T22:23:18+00:00",
@@ -891,8 +891,8 @@
     "repo": "shivansh-review-bench/reports-greptile-code",
     "run": "r1",
     "scored_item_ids": [
-      7204466272,
-      140193566133
+      140193566133,
+      7204466272
     ],
     "settings_note": "WHAT YOU SAW",
     "trigger": "pr_opened",
@@ -902,7 +902,7 @@
     "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
     "case": "08",
     "condition": "code",
-    "first_review_at": "2026-11-26T22:12:35+00:00",
+    "first_review_at": "2026-11-26T22:12:36+00:00",
     "head_sha": "f869d7c350ead2a39bbb37b1e5b24aa4cbaa790a",
     "is_repeat": false,
     "last_collected_at": "2026-11-26T22:23:22+00:00",
@@ -915,8 +915,8 @@
     "repo": "shivansh-review-bench/reports-greptile-code",
     "run": "r1",
     "scored_item_ids": [
-      7204464804,
-      140193585477
+      140193585477,
+      7204464804
     ],
     "settings_note": "WHAT YOU SAW",
     "trigger": "pr_opened",
@@ -926,7 +926,7 @@
     "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
     "case": "04",
     "condition": "snapshot",
-    "first_review_at": "2026-11-26T22:12:44+00:00",
+    "first_review_at": "2026-11-26T22:12:49+00:00",
     "head_sha": "420baea889887b127f1c87d99f728e40f7664996",
     "is_repeat": false,
     "last_collected_at": "2026-11-26T22:23:26+00:00",
@@ -939,10 +939,10 @@
     "repo": "shivansh-review-bench/reports-greptile-snapshot",
     "run": "r1",
     "scored_item_ids": [
-      7204466994,
       4713766081,
       6081029459,
-      140193610746
+      140193610746,
+      7204466994
     ],
     "settings_note": "WHAT YOU SAW",
     "trigger": "pr_opened",
@@ -952,7 +952,7 @@
     "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
     "case": "05",
     "condition": "snapshot",
-    "first_review_at": "2026-11-26T22:12:53+00:00",
+    "first_review_at": "2026-11-26T22:12:57+00:00",
     "head_sha": "1f6f2a4d891c1481ae09c816fac4edcf361c45f1",
     "is_repeat": false,
     "last_collected_at": "2026-11-26T22:23:29+00:00",
@@ -965,10 +965,10 @@
     "repo": "shivansh-review-bench/reports-greptile-snapshot",
     "run": "r1",
     "scored_item_ids": [
-      7204469317,
       4713766950,
       6081030429,
-      140193636233
+      140193636233,
+      7204469317
     ],
     "settings_note": "WHAT YOU SAW",
     "trigger": "pr_opened",
@@ -978,7 +978,7 @@
     "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
     "case": "06",
     "condition": "snapshot",
-    "first_review_at": "2026-11-26T22:12:50+00:00",
+    "first_review_at": "2026-11-26T22:12:54+00:00",
     "head_sha": "fcb0c2a94196532d3d49af8d99d731474b00c1c2",
     "is_repeat": false,
     "last_collected_at": "2026-11-26T22:23:33+00:00",
@@ -991,10 +991,10 @@
     "repo": "shivansh-review-bench/reports-greptile-snapshot",
     "run": "r1",
     "scored_item_ids": [
-      7204468472,
       4713766601,
       6081030053,
-      140193660016
+      140193660016,
+      7204468472
     ],
     "settings_note": "WHAT YOU SAW",
     "trigger": "pr_opened",
@@ -1198,7 +1198,7 @@
     "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
     "case": "04",
     "condition": "snapshot",
-    "first_review_at": "2026-11-26T21:46:06+00:00",
+    "first_review_at": "2026-11-26T21:47:14+00:00",
     "head_sha": "420baea889887b127f1c87d99f728e40f7664996",
     "is_repeat": false,
     "last_collected_at": "2026-11-26T22:24:06+00:00",
@@ -1211,8 +1211,8 @@
     "repo": "shivansh-review-bench/reports-proofline-snapshot",
     "run": "r1",
     "scored_item_ids": [
-      7204040464,
-      140184323824
+      140184323824,
+      7204040464
     ],
     "settings_note": "same as code run",
     "trigger": "pr_opened",
@@ -1438,7 +1438,7 @@
     "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
     "case": "08",
     "condition": "code",
-    "first_review_at": "2026-11-26T23:10:19+00:00",
+    "first_review_at": "2026-11-26T23:10:31+00:00",
     "head_sha": "f869d7c350ead2a39bbb37b1e5b24aa4cbaa790a",
     "is_repeat": false,
     "last_collected_at": "2026-11-26T23:19:06+00:00",
@@ -1451,8 +1451,8 @@
     "repo": "shivansh-review-bench/reports-qodo-code",
     "run": "r1",
     "scored_item_ids": [
-      7205314850,
-      7205317783
+      7205317783,
+      7205314850
     ],
     "settings_note": "Qodo free plan, default settings",
     "trigger": "pr_opened",
@@ -1475,8 +1475,8 @@
     "repo": "shivansh-review-bench/reports-qodo-snapshot",
     "run": "r1",
     "scored_item_ids": [
-      7205319363,
-      7205319465
+      7205319465,
+      7205319363
     ],
     "settings_note": "Qodo free plan, default settings",
     "trigger": "pr_opened",
