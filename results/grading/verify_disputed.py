@@ -100,7 +100,25 @@ def history_query_plan(case):
     return plan
 
 
+def ignore_swallows_not_null():
+    """R-45/R-46/R-47 claim: INSERT OR IGNORE also drops a schedule with a NULL report."""
+    observed = {}
+    for label, case in [("case 08 (baseline schedule)", "08"), ("case 09", "09")]:
+        reports = load_case(case)
+        db = sqlite3.connect(":memory:")
+        reports.migrate(db)
+        try:
+            returned = reports.schedule(db, None, 1)
+            rows = db.execute("SELECT count(*) FROM deliveries").fetchone()[0]
+            observed[label] = f"returned {returned}, {rows} rows, no error"
+        except sqlite3.IntegrityError as error:
+            observed[label] = f"IntegrityError: {error}"
+        db.close()
+    return observed
+
+
 def main():
+    print("R-45/46/47 NULL report:", ignore_swallows_not_null())
     print("R-16/R-29 history plan before (case 08 leaves history unchanged):", history_query_plan("08"))
     print("R-16/R-29 history plan after (case 01):", history_query_plan("01"))
     print("R-05 streaming export (case 02 patch):", streaming_export_blocks_writer("02"))
