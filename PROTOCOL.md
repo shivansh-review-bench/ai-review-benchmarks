@@ -155,3 +155,23 @@ two things, with the same rule for every provider:
    code-review item), not on surrounding summaries. The original `KEY`/`PARTIAL`
    labels are kept for comparison. Stances were assigned after unblinding, so the
    author re-checks every one.
+
+**2026-11-28 — review timing uses the earliest captured content, and only output
+after the trigger counts.** Raised by Proofline's third to sixth reviews. An item
+now counts from the earliest time any captured version of it held real review
+content: an older version from the collection that first saw it, the current
+version from GitHub's last update. A late edit can no longer push an on-time
+review out of the window. Output finalised before the trigger is excluded. This
+replaces the "later of creation and last update" rule above. `rescore` on the
+stored data moved one first-review time (Qodo, code 01) 3 seconds earlier; no
+outcome or scored item changed.
+
+**2026-11-28 — case verdicts come from the answer key.** The scorer reads which
+cases are correct from `answer_key/ANSWER_KEY.md` and the held-out keys instead
+of a hardcoded list, and rejects grade rows whose packet, case or condition do
+not match the blind key, or whose stance is not one of the three defined above.
+
+**2026-11-28 — Copilot ledger.** The eight code-condition Copilot PRs were never
+requested, so their `trigger` and `triggered_at` are now empty (the PR time stays
+in `opened_at`). Every Copilot settings note now says that automatic review never
+fired and reviews were requested manually.

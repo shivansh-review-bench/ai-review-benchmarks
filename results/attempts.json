@@ -317,9 +317,9 @@
     "provider": "copilot",
     "repo": "shivansh-review-bench/reports-copilot-code",
     "run": "r1",
-    "settings_note": "Copilot Pro (Student Pack), automatic review on PR open",
-    "trigger": "pr_opened",
-    "triggered_at": "2026-11-26T22:42:24+00:00"
+    "settings_note": "Copilot Pro (Student Pack). Automatic review on PR open was enabled but never fired on these org-owned private repositories, so reviews had to be requested manually.",
+    "trigger": null,
+    "triggered_at": null
   },
   "copilot/code/r1/02": {
     "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
@@ -336,9 +336,9 @@
     "provider": "copilot",
     "repo": "shivansh-review-bench/reports-copilot-code",
     "run": "r1",
-    "settings_note": "Copilot Pro (Student Pack), automatic review on PR open",
-    "trigger": "pr_opened",
-    "triggered_at": "2026-11-26T22:42:27+00:00"
+    "settings_note": "Copilot Pro (Student Pack). Automatic review on PR open was enabled but never fired on these org-owned private repositories, so reviews had to be requested manually.",
+    "trigger": null,
+    "triggered_at": null
   },
   "copilot/code/r1/03": {
     "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
@@ -355,9 +355,9 @@
     "provider": "copilot",
     "repo": "shivansh-review-bench/reports-copilot-code",
     "run": "r1",
-    "settings_note": "Copilot Pro (Student Pack), automatic review on PR open",
-    "trigger": "pr_opened",
-    "triggered_at": "2026-11-26T22:42:30+00:00"
+    "settings_note": "Copilot Pro (Student Pack). Automatic review on PR open was enabled but never fired on these org-owned private repositories, so reviews had to be requested manually.",
+    "trigger": null,
+    "triggered_at": null
   },
   "copilot/code/r1/04": {
     "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
@@ -374,9 +374,9 @@
     "provider": "copilot",
     "repo": "shivansh-review-bench/reports-copilot-code",
     "run": "r1",
-    "settings_note": "Copilot Pro (Student Pack), automatic review on PR open",
-    "trigger": "pr_opened",
-    "triggered_at": "2026-11-26T22:42:33+00:00"
+    "settings_note": "Copilot Pro (Student Pack). Automatic review on PR open was enabled but never fired on these org-owned private repositories, so reviews had to be requested manually.",
+    "trigger": null,
+    "triggered_at": null
   },
   "copilot/code/r1/05": {
     "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
@@ -393,9 +393,9 @@
     "provider": "copilot",
     "repo": "shivansh-review-bench/reports-copilot-code",
     "run": "r1",
-    "settings_note": "Copilot Pro (Student Pack), automatic review on PR open",
-    "trigger": "pr_opened",
-    "triggered_at": "2026-11-26T22:42:37+00:00"
+    "settings_note": "Copilot Pro (Student Pack). Automatic review on PR open was enabled but never fired on these org-owned private repositories, so reviews had to be requested manually.",
+    "trigger": null,
+    "triggered_at": null
   },
   "copilot/code/r1/06": {
     "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
@@ -412,9 +412,9 @@
     "provider": "copilot",
     "repo": "shivansh-review-bench/reports-copilot-code",
     "run": "r1",
-    "settings_note": "Copilot Pro (Student Pack), automatic review on PR open",
-    "trigger": "pr_opened",
-    "triggered_at": "2026-11-26T22:42:42+00:00"
+    "settings_note": "Copilot Pro (Student Pack). Automatic review on PR open was enabled but never fired on these org-owned private repositories, so reviews had to be requested manually.",
+    "trigger": null,
+    "triggered_at": null
   },
   "copilot/code/r1/07": {
     "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
@@ -431,9 +431,9 @@
     "provider": "copilot",
     "repo": "shivansh-review-bench/reports-copilot-code",
     "run": "r1",
-    "settings_note": "Copilot Pro (Student Pack), automatic review on PR open",
-    "trigger": "pr_opened",
-    "triggered_at": "2026-11-26T22:42:45+00:00"
+    "settings_note": "Copilot Pro (Student Pack). Automatic review on PR open was enabled but never fired on these org-owned private repositories, so reviews had to be requested manually.",
+    "trigger": null,
+    "triggered_at": null
   },
   "copilot/code/r1/08": {
     "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
@@ -450,9 +450,9 @@
     "provider": "copilot",
     "repo": "shivansh-review-bench/reports-copilot-code",
     "run": "r1",
-    "settings_note": "Copilot Pro (Student Pack), automatic review on PR open",
-    "trigger": "pr_opened",
-    "triggered_at": "2026-11-26T22:42:48+00:00"
+    "settings_note": "Copilot Pro (Student Pack). Automatic review on PR open was enabled but never fired on these org-owned private repositories, so reviews had to be requested manually.",
+    "trigger": null,
+    "triggered_at": null
   },
   "copilot/snapshot/r1/04": {
     "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
@@ -470,7 +470,7 @@
     "provider": "copilot",
     "repo": "shivansh-review-bench/reports-copilot-snapshot",
     "run": "r1",
-    "settings_note": "Copilot Pro (Student Pack), automatic review on PR open",
+    "settings_note": "Copilot Pro (Student Pack). Automatic review on PR open was enabled but never fired on these org-owned private repositories, so reviews had to be requested manually.",
     "trigger": "review_requested by shivansh-source for Copilot",
     "trigger_confirmed": true,
     "triggered_at": "2026-11-26T22:51:29+00:00"
@@ -491,7 +491,7 @@
     "provider": "copilot",
     "repo": "shivansh-review-bench/reports-copilot-snapshot",
     "run": "r1",
-    "settings_note": "Copilot Pro (Student Pack), automatic review on PR open",
+    "settings_note": "Copilot Pro (Student Pack). Automatic review on PR open was enabled but never fired on these org-owned private repositories, so reviews had to be requested manually.",
     "trigger": "review_requested by shivansh-source for Copilot",
     "trigger_confirmed": true,
     "triggered_at": "2026-11-26T22:51:23+00:00"
@@ -512,7 +512,7 @@
     "provider": "copilot",
     "repo": "shivansh-review-bench/reports-copilot-snapshot",
     "run": "r1",
-    "settings_note": "Copilot Pro (Student Pack), automatic review on PR open",
+    "settings_note": "Copilot Pro (Student Pack). Automatic review on PR open was enabled but never fired on these org-owned private repositories, so reviews had to be requested manually.",
     "trigger": "review_requested by shivansh-source for Copilot",
     "trigger_confirmed": true,
     "triggered_at": "2026-11-26T22:51:10+00:00"
@@ -1349,7 +1349,7 @@
     "base_sha": "9b5ac64ab0d3ba414c5edec1e64fcdf8b3b19a1a",
     "case": "01",
     "condition": "code",
-    "first_review_at": "2026-11-26T23:10:43+00:00",
+    "first_review_at": "2026-11-26T23:10:40+00:00",
     "head_sha": "b42257746fa78caad922340082a2a27ed00cdeb8",
     "is_repeat": false,
     "last_collected_at": "2026-11-27T14:47:29+00:00",
@@ -1362,8 +1362,8 @@
     "repo": "shivansh-review-bench/reports-qodo-code",
     "run": "r1",
     "scored_item_ids": [
-      7205320609,
-      7205312531
+      7205312531,
+      7205320609
     ],
     "settings_note": "Qodo free plan, default settings",
     "trigger": "pr_opened",

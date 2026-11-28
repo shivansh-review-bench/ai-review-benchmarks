@@ -65,7 +65,9 @@ When a provider stops for its own reasons, record it instead of retrying:
 python bench/bench.py mark --attempt NAME/code/r1/03 --outcome QUOTA --note "what the provider said"
 ```
 
-Outcomes: `REVIEWED`, `PENDING`, `NO_REVIEW`, `QUOTA`, `ERROR`, `NOT_ATTEMPTED`.
+`mark --outcome` accepts `QUOTA`, `ERROR`, `NO_REVIEW` and `NOT_ATTEMPTED`.
+`collect` sets `PENDING`, `REVIEWED` and `NO_REVIEW` itself from the review window,
+and sets `QUOTA` or `ERROR` when a provider posts one of its `failure_markers`.
 
 After changing a timing rule, `python bench/bench.py rescore` re-applies it to the
 stored raw reviews without contacting GitHub and prints every attempt whose

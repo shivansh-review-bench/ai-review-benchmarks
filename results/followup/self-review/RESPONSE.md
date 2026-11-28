@@ -42,9 +42,9 @@ code and data before acting.
 ## Second review (after the fixes above)
 
 Review `01a21d49-ebb1-7699-9a9f-0da6fae77691`, raw output `raw_pr1_run2.json`.
-It reported 14 findings and again said it could not finish. I stopped after this
-round: each round on a PR this size surfaces smaller edge cases, and the ones
-below were worth fixing; the rest are answered with evidence.
+It reported 14 findings and again said it could not finish. The ones below were
+worth fixing; the rest are answered with evidence. Proofline kept reviewing each
+push after this; those rounds are answered further down.
 
 | Finding | Verdict | What I did |
 | --- | --- | --- |
@@ -60,3 +60,41 @@ below were worth fixing; the rest are answered with evidence.
 | "Persists": temp copies left on disk | Disagree | Measured 0 leftover directories after a full run of both scripts. |
 | "Persists": edited-comment timing | Disagree, narrowly | Fixed for every item with an edit time. The remaining path is GitHub review objects, which expose no `updated_at`; for those the submitted time is the only evidence. |
 | Greptile settings placeholder | Agree | Recorded what is known (free plan, defaults) and stated that the settings were not captured at run time. |
+
+## Reviews three to six (on later pushes)
+
+Proofline re-reviewed every push: `ea1edd4` (8 comments), `0e15f4b` (1),
+`625b121` (5) and `cc9aba0` (6). Raw comments: `raw_pr1_rounds3to6.json`. Reviews
+`01a21d72-3f0a-76ba-8d1e-096ce4caff10`, `01a21dbe-6adf-744f-add0-17ffafc9e74b`,
+`01a21dd3-a78e-721a-9c12-e47228a64492`, `01a21def-595b-7620-b993-ccbf7a2543ae`.
+
+The 20 comments make 16 distinct points (timestamps in packets came up three
+times, Copilot triggers twice, edited-comment timing twice). I fixed 15 of them
+and accepted one as a limitation I can't fix after the fact. Every fix was
+checked with a throwaway-data test that fails before the fix. After rerunning
+everything on the real data, `SCORES.md` is byte-for-byte unchanged and every
+verification script still matches.
+
+| Finding | Severity | Verdict | What I did |
+| --- | --- | --- | --- |
+| Packets turn decimal timestamps into `[sha]`, so R-24, R-28 and R-33 commands can't run (×3) | Warning | Agree. My round-2 redaction overreached | Redact only tokens with a hex letter, or prefixes of commits the benchmark used. Rebuilt all 47 packets and checked none still holds a hash. No label depended on the numbers. |
+| Edited comments are dated by their last edit even when an earlier captured version already held the finding (×2, Qodo example) | Warning | **Agree. I was wrong to dismiss this in round 2** | An item now counts from the earliest captured version with real content. `rescore`: one first-review time moved 3 s earlier, no outcome changed. Protocol amendment. |
+| Output from before the trigger counts as in-window | Warning | Agree | Window is now trigger ≤ t ≤ deadline. No stored data changed. |
+| NO_REVIEW keeps a stale `first_review_at` | Warning | Agree | Cleared in every branch with no qualifying item. |
+| Copilot ledger shows triggers for 8 never-requested PRs, and calls manual requests automatic (×2) | Warning | Agree | Cleared `trigger`/`triggered_at` on the 8 rows (`opened_at` kept). All 11 settings notes now describe the manual setup. |
+| Scorer hardcodes 07 and 08 as the correct cases | Warning | Agree | Verdicts are read from `ANSWER_KEY.md` and the held-out key. The scorer exits if any case has no verdict. |
+| Swapped packet IDs are scored against the wrong attempt; unknown IDs crash | Warning | Agree | Each row's case and condition must match its packet's attempt. Errors cite the CSV line. |
+| Stance typos reach `SCORES.md` | Warning | Agree | Only `CONDITIONAL`, `ATTRIBUTED` and `ASSERTED` are accepted. |
+| `append` writes grade rows before mappings, so a failed retry can reuse packet IDs | Serious | Agree | All packets are rendered first. A missing raw file now fails before anything is written (tested). |
+| `append` crashes after an empty export and prints a backwards range | Serious | Agree | Numbering starts at R-01, the directory is created, and a no-op says so. |
+| `score` crashes on an empty export (`set.intersection()` with no sets) | Serious | Agree | An empty shared set is used. |
+| `collect --provider` accepts a typo silently | Warning | Agree | Validated before any GitHub call. |
+| README lists `REVIEWED` and `PENDING` as `mark` outcomes, which `mark` rejects | Warning | Agree | Lists only accepted values and says which outcomes `collect` sets. |
+| Reviewer headings and markup can pass as packet structure | Warning | Agree | Each review body and annotation is quoted in a literal block. |
+| Reviewer text could steer the AI grader | Warning | Agree, partly fixed | Packets now label the quoted items as evidence, not instructions. The real safeguard for this run is that I re-checked every uncertain row and all twelve stances myself. |
+| Graders could open `blind_key.json` and `results/raw` in the same checkout | Serious | Agree. **Limitation, not fixed** | True, and it can't be undone for grades already made. Recorded in `GRADER_NOTES.md` with the fix for a rerun: a separate workspace holding only packets and the sheet. |
+
+What these rounds showed about Proofline: it kept finding real problems, including
+in code I had written in response to its earlier reviews. It also caught one place
+where I had pushed back wrongly. Its findings narrowed from data-integrity issues
+toward crash-on-empty-input edge cases as the PR stabilised.

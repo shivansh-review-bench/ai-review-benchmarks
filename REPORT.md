@@ -7,6 +7,29 @@ never responded. Every comment is stored verbatim, graded against an answer key 
 wrote and tested before the first run, and traceable back to the GitHub comment it
 came from.
 
+## The problem, and how I approached it
+
+Comparing AI reviewers sounds easy: run them on some PRs and count what they
+find. In practice that comparison is easy to fool yourself with. You can decide
+what counts as a catch after reading the answers. One tool can see another's
+comments. A late edit can look like an on-time review. A confident sentence can
+pass for a verified one. So most of the work went into making the comparison
+something you don't have to take on trust:
+
+- **Fix the rules and answers first.** `PROTOCOL.md` was committed before any run.
+  Every verdict in the answer key is backed by a probe that runs the patched app,
+  and `verify_cases.py` fails if any case stops behaving as claimed.
+- **Give every tool the same inputs and nothing else.** One private repository per
+  provider per condition, built from the pinned upstream commits, with a 30-minute
+  window measured from the real trigger.
+- **Keep everything.** The harness stores every comment verbatim, including edits
+  and deletions, so any score can be traced back to the text it came from.
+- **Grade without names.** Reviews were anonymised and shuffled, then graded
+  against the frozen key. Claims the key didn't anticipate were run before being
+  credited.
+- **Test on something nobody had seen.** I wrote case 09 after freezing the
+  rules and committed its answer key's SHA-256 before opening the PRs.
+
 ## Coverage
 
 Each provider got its own private repositories, one per condition, holding only the
@@ -146,7 +169,8 @@ claim.
   cases and won't generalise far.
 - **Grading was only partly blind.** Packets hid names, links and IDs, but I had
   seen each tool's output format while building the harness, so some packets were
-  recognisable by style. First-pass grading was done with an AI assistant against
+  recognisable by style. The blind key also sat in the same checkout as the
+  packets, and nothing but instructions kept the grader out of it. First-pass grading was done with an AI assistant against
   the frozen key, and I checked every uncertain call. The deployment stances were
   added after unblinding, so I checked all twelve of them myself. Details in
   `results/grading/GRADER_NOTES.md`.
@@ -163,15 +187,24 @@ claim.
 
 ## Proofline on this PR
 
-Proofline reviewed this PR twice. In the first round, all 8 distinct findings were
-correct, including a crash on an unknown provider and a timing bug that made some
-reviews look up to two minutes faster than they were. I fixed all eight, checked
-that no outcome changed, and recorded the protocol changes as dated amendments
-rather than editing the frozen text. The second round raised twelve distinct
-points. I acted on nine, including identifiers leaking into blind packets and an
-answer-key verifier that couldn't fail. The other three were findings it said were
-still open after I had fixed them, and I answered each with evidence. I stopped
-there. The full table is in `results/followup/self-review/RESPONSE.md`.
+Proofline reviewed this PR on every push, six times in all. In the first round,
+all 8 distinct findings were correct, including a crash on an unknown provider and
+a timing bug that made some reviews look up to two minutes faster than they were.
+I fixed all eight, checked that no outcome changed, and recorded the protocol
+changes as dated amendments rather than editing the frozen text. The second round
+raised twelve distinct points. I acted on nine, including identifiers leaking into
+blind packets and an answer-key verifier that couldn't fail, and disputed three
+that described things I had already fixed.
+
+Rounds three to six raised 16 more distinct points, and I fixed 15. Some were in
+code I'd written to answer earlier rounds: my packet redaction had started
+deleting timestamps from runnable commands. One showed that a round-2 pushback
+of mine was wrong. An edited review was still dated by its last edit even when I
+had captured the finding earlier, and I've fixed that and said so. The one I
+didn't fix is that graders could have opened the blind key in the same checkout.
+That can't be undone for grades already made, so it's recorded as a limitation.
+After all of it, the scores are byte-for-byte unchanged. Every finding and what I
+did about it is in `results/followup/self-review/RESPONSE.md`.
 
 ## Deployment
 

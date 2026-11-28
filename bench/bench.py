@@ -267,21 +267,34 @@ def parse_time(value):
     return datetime.fromisoformat(value.replace("Z", "+00:00"))
 
 
+def is_placeholder(body, markers):
+    return any(m in body for m in markers)
+
+
 def content_time(item, markers):
-    """When real review content appeared, or None while it is only a progress placeholder.
+    """The earliest time any captured version of this item held real review content.
 
     Reviewers often post "review in progress" and later edit that comment into the
-    review. Unless we captured an earlier version, the body we hold is only proven
-    to exist from its last update, so an edited item counts from then.
+    review, and some edit a finished review again after the deadline. Each captured
+    version is only proven to exist from a known time: an older version from the
+    collection that first saw it, the current version from GitHub's last update.
+    The item counts from the earliest of those among its non-placeholder versions,
+    so a late edit cannot push an on-time review out of the window. Deleted items
+    and items that were only ever placeholders return None.
     """
-    if item.get("deleted_before") or any(m in item["body"] for m in markers):
+    if item.get("deleted_before"):
         return None
     created = parse_time(item["created_at"])
-    if item.get("updated_at"):
-        return max(created, parse_time(item["updated_at"]))
-    if item.get("previous_versions"):
-        return parse_time(item["first_seen_at"])
-    return created
+    versions = item.get("previous_versions") or []
+    proven = []
+    if versions:
+        observed = [parse_time(item["first_seen_at"])] + [parse_time(v["seen_until"]) for v in versions[:-1]]
+        proven = [seen for version, seen in zip(versions, observed)
+                  if not is_placeholder(version["body"], markers)]
+    if not is_placeholder(item["body"], markers):
+        updated = parse_time(item["updated_at"]) if item.get("updated_at") else created
+        proven.append(max(created, updated))
+    return min(proven) if proven else None
 
 
 def record_trigger_event(attempt, event_name):
@@ -301,8 +314,10 @@ def record_trigger_event(attempt, event_name):
 
 
 def cmd_collect(args):
-    human = run(["gh", "api", "user", "--jq", ".login"])
     providers = load_providers()
+    if args.provider:
+        require_provider(providers, args.provider)
+    human = run(["gh", "api", "user", "--jq", ".login"])
     attempts = load_attempts()
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     for key, attempt in sorted(attempts.items()):
@@ -343,16 +358,16 @@ def cmd_collect(args):
 
 def score_window(attempt, items, markers, as_of):
     """Set outcome, first_review_at and scored_item_ids from the collected items."""
-    deadline = datetime.fromisoformat(attempt["triggered_at"]) + REVIEW_WINDOW
+    triggered = datetime.fromisoformat(attempt["triggered_at"])
+    deadline = triggered + REVIEW_WINDOW
     timed = [(content_time(i, markers), i) for i in items]
-    in_window = sorted(((t, i) for t, i in timed if t and t <= deadline), key=lambda pair: pair[0])
+    in_window = sorted(((t, i) for t, i in timed if t and triggered <= t <= deadline),
+                       key=lambda pair: pair[0])
     if in_window:
         attempt["outcome"] = "REVIEWED"
         attempt["first_review_at"] = in_window[0][0].isoformat()
-    elif as_of > deadline:
-        attempt["outcome"] = "NO_REVIEW"
     else:
-        attempt["outcome"] = "PENDING"
+        attempt["outcome"] = "NO_REVIEW" if as_of > deadline else "PENDING"
         attempt["first_review_at"] = None
     attempt["scored_item_ids"] = [i["id"] for _, i in in_window]
     return len(in_window), sum(1 for t, _ in timed if t is None)
