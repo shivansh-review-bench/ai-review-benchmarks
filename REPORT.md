@@ -216,11 +216,14 @@ deployment and which from the synthetic snapshots.
 
 ## Rerun it
 
+Needs Python 3.10 or newer and nothing else: no packages to install. The
+commands use `python3`; on Windows, use `python`.
+
 ```sh
-python answer_key/verify_cases.py          # re-prove every verdict; exits 1 on any mismatch
-python results/grading/verify_disputed.py  # re-run the checks behind disputed claims
-python bench/bench.py status               # coverage table from results/attempts.json
-python bench/grade.py score                # rebuild SCORES.md from grades.csv
+python3 answer_key/verify_cases.py          # re-prove every verdict; exits 1 on any mismatch
+python3 results/grading/verify_disputed.py  # re-run the checks behind disputed claims
+python3 bench/bench.py status               # coverage table from results/attempts.json
+python3 bench/grade.py score                # rebuild SCORES.md from grades.csv
 ```
 
 Running a new provider, recovering an interrupted run and tracing any score back to
