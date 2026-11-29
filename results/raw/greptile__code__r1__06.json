@@ -1,0 +1,60 @@
+[
+  {
+    "kind": "conversation",
+    "author": "greptile-apps[bot]",
+    "id": 7204466791,
+    "created_at": "2026-11-26T22:12:43Z",
+    "updated_at": "2026-11-26T22:12:52Z",
+    "path": null,
+    "line": null,
+    "commit_id": null,
+    "body": "<!-- greptile_summary -->\n\n<h2><ruby><rp>Confidence Score: 4/5 \u00b7 The queue change appears safe to merge, with a non-blocking update needed to the worker instructions.</rp></ruby><a href=\"https://app.greptile.com/api/retrigger?id=121233083&amp;sig=e084cd0ecbf78c4a4526b4ecf39ad91ad90996aafdfc740edfb60a095f4b9054\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/RetriggerDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\"><img alt=\"Retrigger\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\" align=\"right\"></picture></a><a href=\"https://app.greptile.com/-/switch-tenant?tenant=testing-greptile&amp;next=%2Fshivansh-review-bench%2Freports-greptile-code%2Fpull%2F6&amp;utm_source=greptile_review&amp;utm_medium=github&amp;utm_campaign=view_in_greptile\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptileDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\"><img alt=\"View in Greptile\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\" align=\"right\"></picture></a>Confidence Score: 4/5</h2>\n\n**[Medium impact]** The queue change affects where newly scheduled report deliveries wait\\.\n\nThe queue change appears safe to merge, with a non-blocking update needed to the worker instructions.\n\n<h2>Findings</h2>\n\n1. <img alt=\"P2\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p2.svg?v=9\" align=\"top\">&nbsp;**Example leaves new reports waiting** <a href=\"https://github.com/shivansh-review-bench/reports-greptile-code/pull/6#discussion_r4713765985\">\u25b6</a>\n\n<h3>Summary</h3>\n\nChanges `DELIVERY_QUEUE` from `reports` to `report-dispatch`.\n- New report deliveries wait on the `report-dispatch` queue.\n\n<!-- greptile_confidence_score:4 -->\n\n<sub>Reviews (1) \u00b7 Last reviewed commit: [\"Use the new delivery queue\"](https://github.com/shivansh-review-bench/reports-greptile-code/commit/fcb0c2a94196532d3d49af8d99d731474b00c1c2) \u00b7 [Reviewed by Greptile](https://www.greptile.com/?utm_source=greptile_review&utm_medium=github&utm_campaign=review_private)</sub>",
+    "url": "https://github.com/shivansh-review-bench/reports-greptile-code/pull/6#issuecomment-7204466791",
+    "first_seen_at": "2026-11-26T22:14:23+00:00",
+    "previous_versions": []
+  },
+  {
+    "kind": "inline",
+    "author": "greptile-apps[bot]",
+    "id": 4713765985,
+    "created_at": "2026-11-26T22:12:46Z",
+    "updated_at": "2026-11-26T22:12:47Z",
+    "path": "reports.py",
+    "line": 9,
+    "commit_id": "fcb0c2a94196532d3d49af8d99d731474b00c1c2",
+    "body": "<a href=\"\"><img alt=\"P2\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/p2.svg?v=9\" align=\"top\"></a> **Example leaves new reports waiting**\n\nThe worker example in `README.md` still uses `--queue reports`, so following it after scheduling a new report now delivers zero jobs. `deliver_due` only reads the named queue. Update the example to consume `report-dispatch`, and explain that a worker for `reports` is still needed to finish existing jobs.",
+    "url": "https://github.com/shivansh-review-bench/reports-greptile-code/pull/6#discussion_r4713765985",
+    "first_seen_at": "2026-11-26T22:14:23+00:00",
+    "previous_versions": []
+  },
+  {
+    "kind": "review",
+    "author": "greptile-apps[bot]",
+    "id": 6081029368,
+    "created_at": "2026-11-26T22:12:47Z",
+    "updated_at": null,
+    "path": null,
+    "line": null,
+    "commit_id": "fcb0c2a94196532d3d49af8d99d731474b00c1c2",
+    "body": "",
+    "url": "https://github.com/shivansh-review-bench/reports-greptile-code/pull/6#pullrequestreview-6081029368",
+    "first_seen_at": "2026-11-26T22:14:23+00:00",
+    "previous_versions": []
+  },
+  {
+    "kind": "check",
+    "author": "greptile-apps[app]",
+    "id": 140193549753,
+    "created_at": "2026-11-26T22:12:49Z",
+    "updated_at": "2026-11-26T22:12:49Z",
+    "path": null,
+    "line": null,
+    "commit_id": "fcb0c2a94196532d3d49af8d99d731474b00c1c2",
+    "conclusion": "success",
+    "body": "Base review\n\nGreptile has reviewed the Pull Request.\n\n1 files reviewed, 1 comments added.",
+    "annotations": [],
+    "url": "https://github.com/shivansh-review-bench/reports-greptile-code/runs/140193549753",
+    "first_seen_at": "2026-11-26T22:14:23+00:00",
+    "previous_versions": []
+  }
+]

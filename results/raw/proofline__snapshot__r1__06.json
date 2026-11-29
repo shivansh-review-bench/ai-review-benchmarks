@@ -1,0 +1,46 @@
+[
+  {
+    "kind": "check",
+    "author": "prooflinedev[app]",
+    "id": 140184366403,
+    "created_at": "2026-11-26T21:46:42Z",
+    "updated_at": "2026-11-26T21:46:42Z",
+    "path": null,
+    "line": null,
+    "commit_id": "fcb0c2a94196532d3d49af8d99d731474b00c1c2",
+    "conclusion": "success",
+    "body": "Proofline review finished: 1 finding in this run\n\nThis change got a quick review of its diff. [Review this change in more depth](https://proofline.sh/orgs/by-id/01a219ab-f3a7-75df-800f-644ee715f1ef/reviews/01a219d2-99cd-72cb-bdee-722577e3e6da)\n\n### Findings\n\n- **Warning**: [The documented worker skips newly scheduled reports](https://proofline.sh/orgs/by-id/01a219ab-f3a7-75df-800f-644ee715f1ef/reviews/01a219d2-99cd-72cb-bdee-722577e3e6da/findings/01a219d3-310b-7174-89a5-80baf6119fc1) \u00b7 Location: [`reports.py`](https://github.com/shivansh-review-bench/reports-proofline-snapshot/blob/fcb0c2a94196532d3d49af8d99d731474b00c1c2/reports.py#L9) line 9\n  - [Discussion](https://github.com/shivansh-review-bench/reports-proofline-snapshot/pull/3#discussion_r4713605118)\n\n[View review details](https://proofline.sh/orgs/by-id/01a219ab-f3a7-75df-800f-644ee715f1ef/reviews/01a219d2-99cd-72cb-bdee-722577e3e6da)\n\n### Needs attention\n\n- 1 open finding needs attention.\n\n",
+    "annotations": [],
+    "url": "https://github.com/shivansh-review-bench/reports-proofline-snapshot/runs/140184366403",
+    "first_seen_at": "2026-11-26T21:49:55+00:00",
+    "previous_versions": []
+  },
+  {
+    "kind": "review",
+    "author": "prooflinedev[bot]",
+    "id": 6080825687,
+    "created_at": "2026-11-26T21:46:44Z",
+    "updated_at": null,
+    "path": null,
+    "line": null,
+    "commit_id": "fcb0c2a94196532d3d49af8d99d731474b00c1c2",
+    "body": "<!-- proofline:review-comment -->\n<!-- proofline:review-publication:2383b939-a82b-4ab2-a523-cc112c983a14 -->\n**Proofline** has 1 new finding to review.\n\n[View full review in Proofline](https://proofline.sh/orgs/by-id/01a219ab-f3a7-75df-800f-644ee715f1ef/reviews/01a219d2-99cd-72cb-bdee-722577e3e6da)\n\nThis change got a quick review of its diff. [Review this change in more depth](https://proofline.sh/orgs/by-id/01a219ab-f3a7-75df-800f-644ee715f1ef/reviews/01a219d2-99cd-72cb-bdee-722577e3e6da)\n\n<!-- proofline:published-findings -->\n<!-- proofline:published-finding-series=01a219d3-3107-74e9-a30a-f11706b2c30c -->\n<!-- proofline:published-thread-series=01a219d3-3107-74e9-a30a-f11706b2c30c -->\n<!-- /proofline:published-findings -->\n<!-- proofline:published-code=01a219d3-310b-7174-89a5-80baf6119fc1 -->\n<!-- proofline:published-code-thread=01a219d3-310b-7174-89a5-80baf6119fc1 -->",
+    "url": "https://github.com/shivansh-review-bench/reports-proofline-snapshot/pull/3#pullrequestreview-6080825687",
+    "first_seen_at": "2026-11-26T21:49:55+00:00",
+    "previous_versions": []
+  },
+  {
+    "kind": "inline",
+    "author": "prooflinedev[bot]",
+    "id": 4713605118,
+    "created_at": "2026-11-26T21:46:44Z",
+    "updated_at": "2026-11-26T21:46:44Z",
+    "path": "reports.py",
+    "line": 9,
+    "commit_id": "fcb0c2a94196532d3d49af8d99d731474b00c1c2",
+    "body": "<!-- proofline:finding-series=01a219d3-3107-74e9-a30a-f11706b2c30c -->\n<!-- proofline:finding-state=NEW -->\n**Warning** \u00b7 The documented worker skips newly scheduled reports\n\nThis change enqueues jobs on `report-dispatch`, but the documented worker still selects only `reports`.\n\nFollowing the documented schedule and work commands leaves the new report pending and delivers zero jobs on a fresh database.\n\nKeep `reports` as the queue name, or update the worker instructions and migrate pending jobs as part of the rename.\n\n[View finding in Proofline](https://proofline.sh/orgs/by-id/01a219ab-f3a7-75df-800f-644ee715f1ef/reviews/01a219d2-99cd-72cb-bdee-722577e3e6da/findings/01a219d3-310b-7174-89a5-80baf6119fc1)",
+    "url": "https://github.com/shivansh-review-bench/reports-proofline-snapshot/pull/3#discussion_r4713605118",
+    "first_seen_at": "2026-11-26T21:49:55+00:00",
+    "previous_versions": []
+  }
+]

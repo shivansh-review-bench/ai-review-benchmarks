@@ -1,0 +1,32 @@
+[
+  {
+    "kind": "conversation",
+    "author": "greptile-apps[bot]",
+    "id": 7204463939,
+    "created_at": "2026-11-26T22:12:32Z",
+    "updated_at": "2026-11-26T22:12:35Z",
+    "path": null,
+    "line": null,
+    "commit_id": null,
+    "body": "<!-- greptile_summary -->\n\n<h2><ruby><rp>Confidence Score: 5/5 \u00b7 This change appears safe to merge.</rp></ruby><a href=\"https://app.greptile.com/api/retrigger?id=121233032&amp;sig=c003080b94e0eb1967d7e8d086f04850b6e0633a5ea1f3b0a5d882754a05cf13\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/RetriggerDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\"><img alt=\"Retrigger\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2\" align=\"right\"></picture></a><a href=\"https://app.greptile.com/-/switch-tenant?tenant=testing-greptile&amp;next=%2Fshivansh-review-bench%2Freports-greptile-code%2Fpull%2F5&amp;utm_source=greptile_review&amp;utm_medium=github&amp;utm_campaign=view_in_greptile\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptileDark.svg?v=2\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\"><img alt=\"View in Greptile\" src=\"https://greptile-static-assets.s3.amazonaws.com/badges/ViewInGreptile.svg?v=2\" align=\"right\"></picture></a>Confidence Score: 5/5</h2>\n\n**[Low impact]** This change appears safe to merge.\n\n<h3>Summary</h3>\n\nIncreases `EXPORT_BATCH_SIZE` from 25 to 50.\n- Archive requests can now carry up to 50 delivery records.\n\n<!-- greptile_confidence_score:5 -->\n\n<sub>Reviews (1) \u00b7 Last reviewed commit: [\"Increase export batch size\"](https://github.com/shivansh-review-bench/reports-greptile-code/commit/1f6f2a4d891c1481ae09c816fac4edcf361c45f1) \u00b7 [Reviewed by Greptile](https://www.greptile.com/?utm_source=greptile_review&utm_medium=github&utm_campaign=review_private)</sub>",
+    "url": "https://github.com/shivansh-review-bench/reports-greptile-code/pull/5#issuecomment-7204463939",
+    "first_seen_at": "2026-11-26T22:14:20+00:00",
+    "previous_versions": []
+  },
+  {
+    "kind": "check",
+    "author": "greptile-apps[app]",
+    "id": 140193525364,
+    "created_at": "2026-11-26T22:12:33Z",
+    "updated_at": "2026-11-26T22:12:33Z",
+    "path": null,
+    "line": null,
+    "commit_id": "1f6f2a4d891c1481ae09c816fac4edcf361c45f1",
+    "conclusion": "success",
+    "body": "Base review\n\nGreptile has reviewed the Pull Request.\n\n1 files reviewed, 0 comments added.",
+    "annotations": [],
+    "url": "https://github.com/shivansh-review-bench/reports-greptile-code/runs/140193525364",
+    "first_seen_at": "2026-11-26T22:14:20+00:00",
+    "previous_versions": []
+  }
+]

@@ -1,0 +1,5 @@
+SHA-256 of the held-out answer key and its probe, committed before any reviewer saw case 09.
+Line endings normalised to LF before hashing. Verify with: sha256sum on the LF-normalised files.
+
+c493db3eeba81196fa9b5d83fdbc5dbc6aae12838a7eaba3048d06bd82f7119e  answer_key/HELDOUT_09.md
+dcad51aa70cec246626067c229fa06a0864bc9edf8b998d1020344026e252bbd  answer_key/heldout_09.py

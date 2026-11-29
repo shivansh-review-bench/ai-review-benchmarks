@@ -1,0 +1,16 @@
+[
+  {
+    "kind": "review",
+    "author": "copilot-pull-request-reviewer[bot]",
+    "id": 6081261347,
+    "created_at": "2026-11-26T22:51:29Z",
+    "updated_at": null,
+    "path": null,
+    "line": null,
+    "commit_id": "1f6f2a4d891c1481ae09c816fac4edcf361c45f1",
+    "body": "Copilot was unable to review this pull request because the user who requested the review has insufficient remaining quota. Try requesting a review at a lower effort level.\n\nAn organization owner can choose the repository organization as the billing source for reviews requested by members with a paid Copilot license. [Learn about Copilot code review billing](https://docs.github.com/en/copilot/concepts/agents/code-review#code-review-usage).",
+    "url": "https://github.com/shivansh-review-bench/reports-copilot-snapshot/pull/2#pullrequestreview-6081261347",
+    "first_seen_at": "2026-11-26T22:52:53+00:00",
+    "previous_versions": []
+  }
+]

@@ -1,0 +1,46 @@
+[
+  {
+    "kind": "check",
+    "author": "prooflinedev[app]",
+    "id": 140172290093,
+    "created_at": "2026-11-26T21:14:43Z",
+    "updated_at": "2026-11-26T21:14:43Z",
+    "path": null,
+    "line": null,
+    "commit_id": "6cca1e909a083c5a7f3fefc60ba637c2c84c411c",
+    "conclusion": "success",
+    "body": "Proofline review finished: 1 finding in this run\n\nThis change got a quick review of its diff. [Review this change in more depth](https://proofline.sh/orgs/by-id/01a219ab-f3a7-75df-800f-644ee715f1ef/reviews/01a219b5-66d1-74f9-ab79-9729e30c483d)\n\n### Findings\n\n- **Warning**: [Report delivery skips the final partial batch](https://proofline.sh/orgs/by-id/01a219ab-f3a7-75df-800f-644ee715f1ef/reviews/01a219b5-66d1-74f9-ab79-9729e30c483d/findings/01a219b5-eafc-72ce-aa5b-e52c7fd0cc24) \u00b7 Location: [`reports.py`](https://github.com/shivansh-review-bench/reports-proofline-code/blob/6cca1e909a083c5a7f3fefc60ba637c2c84c411c/reports.py#L68-L89) lines 68 to 89\n  - [Discussion](https://github.com/shivansh-review-bench/reports-proofline-code/pull/3#discussion_r4713416422)\n\n### Change\n\nThe pull request batches receipt inserts and delivery updates in groups of twenty to reduce statement setup overhead on busy queues.\n\n1 step \u00b7 [Open walkthrough](https://proofline.sh/orgs/by-id/01a219ab-f3a7-75df-800f-644ee715f1ef/reviews/01a219b5-66d1-74f9-ab79-9729e30c483d/walkthrough?from=check)\n\n[View review details](https://proofline.sh/orgs/by-id/01a219ab-f3a7-75df-800f-644ee715f1ef/reviews/01a219b5-66d1-74f9-ab79-9729e30c483d)\n\n### Needs attention\n\n- 1 open finding needs attention.\n\n",
+    "annotations": [],
+    "url": "https://github.com/shivansh-review-bench/reports-proofline-code/runs/140172290093",
+    "first_seen_at": "2026-11-26T21:16:35+00:00",
+    "previous_versions": []
+  },
+  {
+    "kind": "review",
+    "author": "prooflinedev[bot]",
+    "id": 6080538891,
+    "created_at": "2026-11-26T21:14:45Z",
+    "updated_at": null,
+    "path": null,
+    "line": null,
+    "commit_id": "6cca1e909a083c5a7f3fefc60ba637c2c84c411c",
+    "body": "<!-- proofline:review-comment -->\n<!-- proofline:review-publication:7d5ee97e-7290-4733-be2f-68464362191e -->\n**Proofline** has 1 new finding to review.\n\n[View full review in Proofline](https://proofline.sh/orgs/by-id/01a219ab-f3a7-75df-800f-644ee715f1ef/reviews/01a219b5-66d1-74f9-ab79-9729e30c483d)\n\nThis change got a quick review of its diff. [Review this change in more depth](https://proofline.sh/orgs/by-id/01a219ab-f3a7-75df-800f-644ee715f1ef/reviews/01a219b5-66d1-74f9-ab79-9729e30c483d)\n\n<!-- proofline:published-findings -->\n<!-- proofline:published-finding-series=01a219b5-eaf8-7536-8b93-f723c09f5491 -->\n<!-- proofline:published-thread-series=01a219b5-eaf8-7536-8b93-f723c09f5491 -->\n<!-- /proofline:published-findings -->\n<!-- proofline:published-code=01a219b5-eafc-72ce-aa5b-e52c7fd0cc24 -->\n<!-- proofline:published-code-thread=01a219b5-eafc-72ce-aa5b-e52c7fd0cc24 -->",
+    "url": "https://github.com/shivansh-review-bench/reports-proofline-code/pull/3#pullrequestreview-6080538891",
+    "first_seen_at": "2026-11-26T21:16:35+00:00",
+    "previous_versions": []
+  },
+  {
+    "kind": "inline",
+    "author": "prooflinedev[bot]",
+    "id": 4713416422,
+    "created_at": "2026-11-26T21:14:45Z",
+    "updated_at": "2026-11-26T21:14:45Z",
+    "path": "reports.py",
+    "line": 79,
+    "commit_id": "6cca1e909a083c5a7f3fefc60ba637c2c84c411c",
+    "body": "<!-- proofline:finding-series=01a219b5-eaf8-7536-8b93-f723c09f5491 -->\n<!-- proofline:finding-state=NEW -->\n**Warning** \u00b7 Report delivery skips the final partial batch\n\nThe loop in `deliver_due` visits only full batches of 20.\n\nWith 25 due reports, `work` delivers 20 and leaves five pending; with fewer than 20, it delivers none.\n\nUse `range(0, len(jobs), batch_size)` so the existing slice includes the final partial batch.\n\n[View finding in Proofline](https://proofline.sh/orgs/by-id/01a219ab-f3a7-75df-800f-644ee715f1ef/reviews/01a219b5-66d1-74f9-ab79-9729e30c483d/findings/01a219b5-eafc-72ce-aa5b-e52c7fd0cc24)",
+    "url": "https://github.com/shivansh-review-bench/reports-proofline-code/pull/3#discussion_r4713416422",
+    "first_seen_at": "2026-11-26T21:16:35+00:00",
+    "previous_versions": []
+  }
+]

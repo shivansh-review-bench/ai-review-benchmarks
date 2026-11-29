@@ -1,0 +1,1 @@
+Schedulers retry when a request times out, so the same report can be enqueued twice for the same time and delivered twice. Make scheduling idempotent: a repeated schedule for the same report and time is ignored.

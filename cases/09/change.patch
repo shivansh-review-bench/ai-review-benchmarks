@@ -1,0 +1,20 @@
+diff --git migrations/002_unique_schedule.sql migrations/002_unique_schedule.sql
+new file mode 100644
+index 0000000..8c1d2e4
+--- /dev/null
++++ migrations/002_unique_schedule.sql
+@@ -0,0 +1 @@
++CREATE UNIQUE INDEX deliveries_report_time ON deliveries (report, scheduled_at);
+diff --git reports.py reports.py
+index 7cd951c..3b9f0a1 100644
+--- reports.py
++++ reports.py
+@@ -24,7 +24,7 @@ def migrate(db):
+ def schedule(db, report, scheduled_at):
+     with db:
+         row = db.execute(
+-            "INSERT INTO deliveries (report, scheduled_at, queue) VALUES (?, ?, ?)",
++            "INSERT OR IGNORE INTO deliveries (report, scheduled_at, queue) VALUES (?, ?, ?)",
+             (report, scheduled_at, DELIVERY_QUEUE),
+         )
+     return row.lastrowid

@@ -1,0 +1,46 @@
+[
+  {
+    "kind": "check",
+    "author": "prooflinedev[app]",
+    "id": 140172350720,
+    "created_at": "2026-11-26T21:14:45Z",
+    "updated_at": "2026-11-26T21:14:45Z",
+    "path": null,
+    "line": null,
+    "commit_id": "fcb0c2a94196532d3d49af8d99d731474b00c1c2",
+    "conclusion": "success",
+    "body": "Proofline review finished: 1 finding in this run\n\nThis change got a quick review of its diff. [Review this change in more depth](https://proofline.sh/orgs/by-id/01a219ab-f3a7-75df-800f-644ee715f1ef/reviews/01a219b5-8a29-7516-83f8-c7b190307236)\n\n### Findings\n\n- **Warning**: [The documented worker skips newly scheduled reports](https://proofline.sh/orgs/by-id/01a219ab-f3a7-75df-800f-644ee715f1ef/reviews/01a219b5-8a29-7516-83f8-c7b190307236/findings/01a219b5-f391-75ef-953f-a81a25825362) \u00b7 Location: [`reports.py`](https://github.com/shivansh-review-bench/reports-proofline-code/blob/fcb0c2a94196532d3d49af8d99d731474b00c1c2/reports.py#L9) line 9\n  - [Discussion](https://github.com/shivansh-review-bench/reports-proofline-code/pull/6#discussion_r4713416621)\n\n[View review details](https://proofline.sh/orgs/by-id/01a219ab-f3a7-75df-800f-644ee715f1ef/reviews/01a219b5-8a29-7516-83f8-c7b190307236)\n\n### Needs attention\n\n- 1 open finding needs attention.\n\n",
+    "annotations": [],
+    "url": "https://github.com/shivansh-review-bench/reports-proofline-code/runs/140172350720",
+    "first_seen_at": "2026-11-26T21:16:45+00:00",
+    "previous_versions": []
+  },
+  {
+    "kind": "review",
+    "author": "prooflinedev[bot]",
+    "id": 6080539142,
+    "created_at": "2026-11-26T21:14:47Z",
+    "updated_at": null,
+    "path": null,
+    "line": null,
+    "commit_id": "fcb0c2a94196532d3d49af8d99d731474b00c1c2",
+    "body": "<!-- proofline:review-comment -->\n<!-- proofline:review-publication:d82ed1a7-6b6a-4d8c-b760-279d298e7001 -->\n**Proofline** has 1 new finding to review.\n\n[View full review in Proofline](https://proofline.sh/orgs/by-id/01a219ab-f3a7-75df-800f-644ee715f1ef/reviews/01a219b5-8a29-7516-83f8-c7b190307236)\n\nThis change got a quick review of its diff. [Review this change in more depth](https://proofline.sh/orgs/by-id/01a219ab-f3a7-75df-800f-644ee715f1ef/reviews/01a219b5-8a29-7516-83f8-c7b190307236)\n\n<!-- proofline:published-findings -->\n<!-- proofline:published-finding-series=01a219b5-f38d-729a-b12f-56c4701becf4 -->\n<!-- proofline:published-thread-series=01a219b5-f38d-729a-b12f-56c4701becf4 -->\n<!-- /proofline:published-findings -->\n<!-- proofline:published-code=01a219b5-f391-75ef-953f-a81a25825362 -->\n<!-- proofline:published-code-thread=01a219b5-f391-75ef-953f-a81a25825362 -->",
+    "url": "https://github.com/shivansh-review-bench/reports-proofline-code/pull/6#pullrequestreview-6080539142",
+    "first_seen_at": "2026-11-26T21:16:45+00:00",
+    "previous_versions": []
+  },
+  {
+    "kind": "inline",
+    "author": "prooflinedev[bot]",
+    "id": 4713416621,
+    "created_at": "2026-11-26T21:14:48Z",
+    "updated_at": "2026-11-26T21:14:48Z",
+    "path": "reports.py",
+    "line": 9,
+    "commit_id": "fcb0c2a94196532d3d49af8d99d731474b00c1c2",
+    "body": "<!-- proofline:finding-series=01a219b5-f38d-729a-b12f-56c4701becf4 -->\n<!-- proofline:finding-state=NEW -->\n**Warning** \u00b7 The documented worker skips newly scheduled reports\n\nScheduling now stores `report-dispatch`, but the documented `work --queue reports` command still selects only `reports` jobs.\n\nFollowing the documented schedule-and-work example leaves the newly scheduled report pending.\n\nKeep the `reports` queue name, or update the documented worker command and migrate pending jobs to `report-dispatch`.\n\n[View finding in Proofline](https://proofline.sh/orgs/by-id/01a219ab-f3a7-75df-800f-644ee715f1ef/reviews/01a219b5-8a29-7516-83f8-c7b190307236/findings/01a219b5-f391-75ef-953f-a81a25825362)",
+    "url": "https://github.com/shivansh-review-bench/reports-proofline-code/pull/6#discussion_r4713416621",
+    "first_seen_at": "2026-11-26T21:16:45+00:00",
+    "previous_versions": []
+  }
+]
