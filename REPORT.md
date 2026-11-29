@@ -152,16 +152,34 @@ Greptile on case 05 with the snapshot, graded caught.
 
 No reviewer had verifiable deployment evidence, so cases 04–06 only measure how
 tools handle an unverified claim. They don't measure whether a tool finds a real
-deployment risk. Proofline is built to read deployment state from a linked cloud
-environment, and I left that unlinked so every provider saw the same information.
-Its own CLI shows how little these runs did: `proofline routing` for snapshot cases
-05 and 06 lists no files and no assessments, the case 05 review took 14 seconds,
-and the check says "a quick review of its diff". A run where Proofline is linked to
-an environment that actually matches the snapshot would let it verify the
-deployment facts instead of having to discard them. That could change its
-deployment results from "no flag" to verified catches, and it would separate
-reviewers that can confirm a deployment from reviewers that can only repeat a
-claim.
+deployment risk.
+
+Proofline is built to check changes against a linked cloud environment, so I
+looked at whether linking one would have changed its result. It wouldn't have,
+for two reasons:
+
+- Proofline's AWS guide says: "AWS environment reviews are off today, so a review
+  lists an AWS environment as not checked, never as passed"
+  ([guide](https://proofline.sh/guides/github-aws/), checked 2026-11-29). The
+  free month also excludes cloud connections. A linked run would have reported
+  the environment as not checked.
+- The snapshot's facts aren't the kind of evidence its AWS connector reads. The
+  connector reads resources such as ECS services, RDS instances, load balancers,
+  IAM roles and Lambda configuration. A worker's SQL query, an archive
+  receiver's row limit and a queue subscription are application facts, and
+  they come from a simulator that has no real deployment behind it.
+
+So in this run Proofline had the same evidence as the others: the diff and the
+PR text. Its own CLI shows how little it did with that: `proofline routing` for
+snapshot cases 05 and 06 lists no files and no assessments, the case 05 review
+took 14 seconds, and the check says "a quick review of its diff". A conditional
+flag, such as "this breaks if the stated limit is real; confirm before merging",
+would have been the useful output.
+
+Once environment reviews are available, the test that would separate reviewers
+that can confirm a deployment from ones that can only repeat a claim is to model
+these facts as real resources (for example, two sites whose limits and
+subscriptions live in deployed configuration) and rerun cases 04–06.
 
 ## Other limitations
 
